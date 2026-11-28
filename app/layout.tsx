@@ -1,3 +1,3 @@
-import "./globals.css";import {Provider} from "@/lib/store";import {StkProvider} from "@/lib/sticker";import Shell from "@/components/Shell";
+import "./globals.css";import {Inter,Fraunces} from "next/font/google";const sans=Inter({subsets:["latin"],variable:"--font-sans"}),serif=Fraunces({subsets:["latin"],variable:"--font-serif"});import {Provider} from "@/lib/store";import {StkProvider} from "@/lib/sticker";import Shell from "@/components/Shell";
 export const metadata={title:"Planner Digital"};
-export default function L({children}:{children:React.ReactNode}){return <html lang="pt-BR" suppressHydrationWarning><body><Provider><StkProvider><Shell>{children}</Shell></StkProvider></Provider></body></html>}
+export default function L({children}:{children:React.ReactNode}){return <html lang="pt-BR" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}><body><Provider><StkProvider><Shell>{children}</Shell></StkProvider></Provider></body></html>}

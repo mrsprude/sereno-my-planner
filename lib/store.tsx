@@ -1,12 +1,13 @@
 "use client";
+import {isLegacy,migrate} from "./migrate";
 import {createContext,useContext,useEffect,useState,ReactNode} from "react";
 export type Task={id:string;title:string;date:string;slot:string;category:string;done:boolean;note:string};
 export type Goal={id:string;title:string;progress:number;tags:string[]};
 export type Item={id:string;text:string;done:boolean};
 export type Bday={id:string;name:string;md:string;gifts?:string};export type Ev={id:string;date:string;end?:string;title:string;kind:string};export type Media={id:string;title:string;status:string;rating:number};export type Page={id:string;title:string;kind:string;bg:string;text:string};export type Appt={id:string;title:string;date:string;time:string;done:boolean};
-export type Data={goals:Goal[];tasks:Task[];lists:Record<string,Item[]>;birthdays:Bday[];events:Ev[];focus:Record<string,string>;weekly:Record<string,{prio:string;review:string}>;habits:{names:string[];checks:Record<string,boolean>};health:{sleep:Record<string,number>;mood:Record<string,number>;appts:Appt[];meals:Record<string,string>};spirit:{bible:Item[];prayer:Record<string,string>;requests:Item[]};culture:{movies:Media[];books:Media[];dump:Item[]};pages:Page[];stickers:Record<string,string[]>};
+export type Data={goals:Goal[];tasks:Task[];lists:Record<string,Item[]>;birthdays:Bday[];focusTags:string[];events:Ev[];focus:Record<string,string>;weekly:Record<string,{prio:string;review:string}>;habits:{names:string[];checks:Record<string,boolean>};health:{sleep:Record<string,number>;mood:Record<string,number>;appts:Appt[];meals:Record<string,string>};spirit:{bible:Item[];prayer:Record<string,string>;requests:Item[]};culture:{movies:Media[];books:Media[];dump:Item[]};pages:Page[];stickers:Record<string,string[]>};
 const KEY="planner:v1",TK="planner:theme";
-const empty:Data={goals:[],tasks:[],lists:{},birthdays:[],events:[],focus:{},weekly:{},habits:{names:[],checks:{}},health:{sleep:{},mood:{},appts:[],meals:{}},spirit:{bible:[],prayer:{},requests:[]},culture:{movies:[],books:[],dump:[]},pages:[],stickers:{}};
+const empty:Data={goals:[],tasks:[],lists:{},birthdays:[],focusTags:[],events:[],focus:{},weekly:{},habits:{names:[],checks:{}},health:{sleep:{},mood:{},appts:[],meals:{}},spirit:{bible:[],prayer:{},requests:[]},culture:{movies:[],books:[],dump:[]},pages:[],stickers:{}};
 export const uid=()=>Math.random().toString(36).slice(2,10);
 export const dstr=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 export const CATS=["Trabalho","Pessoal","Saúde","Estudos","Espiritual","Família"];
@@ -21,5 +22,5 @@ export function Provider({children}:{children:ReactNode}){
  useEffect(()=>{if(ready)try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}},[data,ready]);
  useEffect(()=>{document.documentElement.classList.toggle("dark",dark);if(ready)localStorage.setItem(TK,dark?"dark":"light")},[dark,ready]);
  const exportJson=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download=`planner-${dstr(new Date())}.json`;a.click()};
- const importJson=(f:File)=>f.text().then(t=>{try{setData({...empty,...JSON.parse(t)})}catch{alert("JSON inválido")}});
+ const importJson=(f:File)=>f.text().then(t=>{try{{const j=JSON.parse(t);setData({...empty,...(isLegacy(j)?migrate(j):j)})}}catch{alert("JSON inválido")}});
  return <C.Provider value={{data,ready,set:f=>setData(f),dark,toggleDark:()=>setDark(d=>!d),exportJson,importJson}}>{children}</C.Provider>}

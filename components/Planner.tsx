@@ -1,5 +1,5 @@
 "use client";
-import {useState} from "react";import {Check,MessageSquare,Trash2,CalendarPlus,Download} from "lucide-react";
+import {useState,useEffect} from "react";import {Check,MessageSquare,Trash2,CalendarPlus,Download} from "lucide-react";
 import {EventForm,EventList,MiniMonth,evOn,KIND,pad} from "./Cal";import BirthdayAlert from "./BirthdayAlert";import {Placed,useStickers} from "@/lib/sticker";import {useStore,uid,dstr,CATS,SLOTS,slotHour,Task} from "@/lib/store";import {googleUrl,downloadIcs} from "@/lib/sync";
 const MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],DIA=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 const slotLabel=(s:string)=>SLOTS.find(x=>x[0]===s)?.[1];
@@ -22,7 +22,7 @@ function Form({date}:{date:string}){
 function Sync({ts}:{ts:Task[]}){return <div className="flex gap-2 flex-wrap"><button className="btn" onClick={()=>downloadIcs(ts)}><Download size={14}/>.ics (Apple)</button>
  {ts.slice(0,1).map(t=><a key={t.id} className="btn" target="_blank" href={googleUrl(t)}><CalendarPlus size={14}/>Google Agenda (1ª tarefa)</a>)}</div>}
 export default function Planner(){
- const {data,ready,set}=useStore(),sk=useStickers(),[v,setV]=useState("Semanal"),[cur,setCur]=useState(new Date());
+ const {data,ready,set}=useStore(),sk=useStickers(),[v,setV]=useState("Semanal"),[cur,setCur]=useState(new Date());useEffect(()=>{const q=new URLSearchParams(location.search).get("v");if(q)setV(q)},[]);
  if(!ready)return null;
  const all=(d:string)=>data.tasks.filter(t=>t.date===d).sort((a,b)=>slotHour(a.slot)-slotHour(b.slot));
  const y=cur.getFullYear(),m=cur.getMonth(),go=(mo:number,view="Mensal")=>{setCur(new Date(y,mo,1));setV(view)};

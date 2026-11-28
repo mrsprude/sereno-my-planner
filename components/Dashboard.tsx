@@ -1,23 +1,26 @@
 "use client";
-import Link from "next/link";import BirthdayAlert from "./BirthdayAlert";import {useState} from "react";import {Plus,Trash2,Cake} from "lucide-react";
-import {useStore,uid,dstr} from "@/lib/store";import {TaskCard} from "./Planner";
-const A=[["/planejamento","Planejamento"],["/habitos","Hábitos & Saúde"],["/espiritualidade","Espiritualidade"],["/listas","Listas & Cultura"],["/aniversarios","Aniversários"],["/caderno","Caderno Livre"]];
+import Link from "next/link";import {useState} from "react";import {Plus,X,Target,ArrowUpRight,CalendarRange,CalendarDays,CalendarClock,Clock,HeartPulse,Sparkles,ListChecks,NotebookPen,Trash2} from "lucide-react";
+import {useStore,uid,dstr} from "@/lib/store";import {TaskCard} from "./Planner";import BirthdayAlert from "./BirthdayAlert";
+const A=[["/planejamento?v=Anual","Visão Anual","12 meses de uma vez",CalendarRange],["/planejamento?v=Mensal","Visão Mensal","Calendário do mês",CalendarDays],["/planejamento?v=Semanal","Visão Semanal","Cards por dia",CalendarClock],["/planejamento?v=Diária","Visão Diária","Grade 06h–23h",Clock],["/habitos","Hábitos & Saúde","Constância e bem-estar",HeartPulse],["/espiritualidade","Espiritualidade","Leitura, oração e pedidos",Sparkles],["/listas","Listas & Cultura","Filmes, livros e ideias",ListChecks],["/caderno","Caderno Livre","Páginas e fichas",NotebookPen]] as const;
 export default function Dashboard(){
- const {data,set,ready}=useStore(),[t,setT]=useState(""),[tags,setTags]=useState(""),[bn,setBn]=useState(""),[bd,setBd]=useState("");
- if(!ready)return null;const now=new Date(),today=dstr(now),mm=String(now.getMonth()+1).padStart(2,"0");
- const todays=data.tasks.filter(x=>x.date===today),bds=data.birthdays.filter(b=>b.md.startsWith(mm+"-")).sort((a,b)=>a.md.localeCompare(b.md));
- return <div className="space-y-6 max-w-5xl">
-  <section className="card bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-950 dark:to-zinc-900">
-   <h2 className="font-semibold mb-3">🎯 Objetivos e Focos de {now.getFullYear()}</h2>
-   <div className="grid md:grid-cols-2 gap-3">{data.goals.map(g=><div key={g.id} className="rounded-lg border dark:border-zinc-700 p-3">
-    <div className="flex justify-between gap-2"><b className="text-sm">{g.title}</b><button onClick={()=>set(d=>({...d,goals:d.goals.filter(x=>x.id!==g.id)}))}><Trash2 size={14}/></button></div>
-    <div className="flex gap-1 my-1 flex-wrap">{g.tags.map(x=><span key={x} className="text-xs rounded-full bg-indigo-100 dark:bg-indigo-900 px-2">{x}</span>)}</div>
-    <div className="flex items-center gap-2"><div className="h-2 flex-1 rounded bg-zinc-200 dark:bg-zinc-700"><div className="h-2 rounded bg-indigo-600" style={{width:g.progress+"%"}}/></div><span className="text-xs w-8">{g.progress}%</span></div>
-    <input type="range" className="w-full" value={g.progress} onChange={e=>set(d=>({...d,goals:d.goals.map(x=>x.id===g.id?{...x,progress:+e.target.value}:x)}))}/></div>)}</div>
-   <div className="flex gap-2 mt-3 flex-wrap"><input className="inp flex-1 min-w-40" placeholder="Novo objetivo" value={t} onChange={e=>setT(e.target.value)}/><input className="inp" placeholder="tags, separadas, por vírgula" value={tags} onChange={e=>setTags(e.target.value)}/>
-    <button className="btn btn-p" onClick={()=>{if(!t.trim())return;set(d=>({...d,goals:[...d.goals,{id:uid(),title:t,progress:0,tags:tags.split(",").map(s=>s.trim()).filter(Boolean)}]}));setT("");setTags("")}}><Plus size={14}/>Adicionar</button></div>
-  </section>
-  <div className="grid grid-cols-2 md:grid-cols-6 gap-3">{A.map(([h,l])=><Link key={h} href={h} className="card text-center text-sm font-medium hover:border-indigo-500">{l}</Link>)}</div>
-  <div className="grid md:grid-cols-2 gap-4">
-   <section className="card space-y-2"><h3 className="font-semibold">Resumo de hoje ({todays.filter(x=>x.done).length}/{todays.length})</h3>{todays.length?todays.map(x=><TaskCard key={x.id} t={x}/>):<p className="text-sm opacity-60">Nada agendado.</p>}</section>
-   <BirthdayAlert/></div></div>}
+ const {data,set,ready}=useStore(),[adding,setAdding]=useState(false),[t,setT]=useState(""),[tag,setTag]=useState("");
+ if(!ready)return null;const now=new Date(),today=dstr(now),H=data.habits,todays=data.tasks.filter(x=>x.date===today),hd=H.names.filter(h=>H.checks[`${h}|${today}`]).length,sl=data.health.sleep[today];
+ const avg=data.goals.length?Math.round(data.goals.reduce((a,g)=>a+g.progress,0)/data.goals.length):0,ds=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+ const stat=(l:string,v:string)=><div className="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4"><div className="text-sm text-zinc-500">{l}</div><div className="font-serif text-3xl font-semibold">{v}</div></div>;
+ return <div className="space-y-8 max-w-6xl">
+  <div className="flex items-end justify-between gap-4 flex-wrap"><div><div className="eyebrow">Índice Central</div><h1 className="text-3xl md:text-4xl first-letter:uppercase">{ds}</h1></div><Link href="/planejamento" className="btn btn-p"><Plus size={14}/>Nova tarefa</Link></div>
+  <section className="rounded-3xl border border-[#d5e2d0] dark:border-[#3a4d3d] bg-[#e6efe3] dark:bg-[#27342a] p-6 md:p-8 grid lg:grid-cols-[1fr_1.4fr] gap-6">
+   <div><div className="eyebrow flex items-center gap-2 !text-[#4a6b50] dark:!text-[#9dbba1]"><Target size={14}/>Foco do ano</div><h2 className="text-3xl md:text-4xl mt-2">Objetivos de {now.getFullYear()}</h2>
+    <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-1">Progresso médio de <b>{avg}%</b> em {data.goals.length} objetivos.</p>
+    <div className="flex flex-wrap gap-2 mt-4">{data.focusTags.map(x=><span key={x} className="inline-flex items-center gap-1 rounded-full border border-zinc-200 dark:border-zinc-700 bg-[#fffdfa] dark:bg-zinc-900 px-3 py-1 text-sm">{x}<button onClick={()=>set(d=>({...d,focusTags:d.focusTags.filter(y=>y!==x)}))}><X size={12}/></button></span>)}
+     <input className="inp !rounded-full w-28" placeholder="+ foco" value={tag} onChange={e=>setTag(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&tag.trim()){set(d=>({...d,focusTags:[...d.focusTags,tag.trim()]}));setTag("")}}}/></div></div>
+   <div className="grid sm:grid-cols-2 gap-3 content-start">{data.goals.map(g=><div key={g.id} className="rounded-2xl bg-[#fffdfa] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 space-y-2"><div className="flex justify-between gap-2"><b className="text-sm">{g.title}</b><button onClick={()=>set(d=>({...d,goals:d.goals.filter(x=>x.id!==g.id)}))}><Trash2 size={13}/></button></div>
+     <div className="flex items-center gap-2"><div className="h-2 flex-1 rounded-full bg-zinc-200 dark:bg-zinc-700"><div className="h-2 rounded-full bg-indigo-600" style={{width:g.progress+"%"}}/></div><span className="text-xs w-8">{g.progress}%</span></div>
+     <input type="range" className="w-full accent-[#b0472a]" value={g.progress} onChange={e=>set(d=>({...d,goals:d.goals.map(x=>x.id===g.id?{...x,progress:+e.target.value}:x)}))}/></div>)}
+    {adding?<form className="rounded-2xl border border-dashed border-zinc-300 p-4 flex gap-2 items-center" onSubmit={e=>{e.preventDefault();if(!t.trim())return;set(d=>({...d,goals:[...d.goals,{id:uid(),title:t,progress:0,tags:[]}]}));setT("");setAdding(false)}}><input autoFocus className="inp flex-1 min-w-0" placeholder="Novo objetivo" value={t} onChange={e=>setT(e.target.value)}/><button className="btn btn-p">OK</button></form>
+     :<button onClick={()=>setAdding(true)} className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-600 p-8 text-sm text-zinc-600 dark:text-zinc-300 hover:bg-white/40 flex items-center justify-center gap-2"><Plus size={14}/>Novo objetivo</button>}</div></section>
+  <div className="grid lg:grid-cols-[1.7fr_1fr] gap-5"><section className="card space-y-4"><div className="flex justify-between items-center"><h2 className="text-xl">Resumo do dia</h2><Link href="/planejamento?v=Diária" className="text-sm font-medium flex items-center gap-1">Abrir dia<ArrowUpRight size={14}/></Link></div>
+    <div className="grid grid-cols-3 gap-3">{stat("Tarefas",`${todays.filter(x=>x.done).length}/${todays.length}`)}{stat("Hábitos",`${hd}/${H.names.length}`)}{stat("Sono",sl?`${sl}h`:"—")}</div>
+    {todays.length?<div className="space-y-2">{todays.map(x=><TaskCard key={x.id} t={x}/>)}</div>:<div className="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 p-5 text-center text-sm text-zinc-600 dark:text-zinc-400">Nenhuma tarefa para hoje. Aproveite para planejar!</div>}</section>
+   <BirthdayAlert/></div>
+  <section><h2 className="text-xl mb-3">Atalhos rápidos</h2><div className="grid grid-cols-2 lg:grid-cols-4 gap-4">{A.map(([h,l,s,I])=><Link key={h} href={h} className="card hover:border-indigo-400 transition"><div className="flex justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600"><I size={18}/></span><ArrowUpRight size={14} className="text-zinc-500"/></div><div className="mt-5 font-medium">{l}</div><div className="text-sm text-zinc-500">{s}</div></Link>)}</div></section></div>}
