@@ -2,7 +2,7 @@
 import {isLegacy,migrate} from "./migrate";
 import {createContext,useContext,useEffect,useState,ReactNode} from "react";
 export type Task={id:string;title:string;date:string;slot:string;category:string;done:boolean;note:string};
-export type Goal={id:string;title:string;progress:number;tags:string[]};
+export type Goal={id:string;title:string;progress:number;tags:string[];date?:string};
 export type Item={id:string;text:string;done:boolean};
 export type Bday={id:string;name:string;md:string;gifts?:string};export type Ev={id:string;date:string;end?:string;title:string;kind:string};export type Media={id:string;title:string;status:string;rating:number};export type Page={id:string;title:string;kind:string;bg:string;text:string};export type Appt={id:string;title:string;date:string;time:string;done:boolean};
 export type Data={goals:Goal[];tasks:Task[];lists:Record<string,Item[]>;birthdays:Bday[];focusTags:string[];events:Ev[];focus:Record<string,string>;weekly:Record<string,{prio:string;review:string}>;habits:{names:string[];checks:Record<string,boolean>};health:{sleep:Record<string,number>;mood:Record<string,number>;appts:Appt[];meals:Record<string,string>};spirit:{bible:Item[];prayer:Record<string,string>;requests:Item[]};culture:{movies:Media[];books:Media[];dump:Item[]};pages:Page[];stickers:Record<string,string[]>};
