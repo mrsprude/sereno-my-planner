@@ -1,116 +1,117 @@
-# 📓 Planner Digital
+# Olá, eu sou a Mellissa! 👋
 
-Planner digital interativo, 100% no navegador, feito com **Next.js (App Router)**, **Tailwind CSS** e **Lucide React**. Todos os dados ficam no `localStorage` do seu navegador, sem servidor, sem banco de dados e sem login. Pronto para deploy na **Vercel**.
+**Estudante de Engenharia de Software | Full Stack em formação | Python • TypeScript • AWS • IA**
 
-## ✨ Funcionalidades
+Tenho mais de 3 anos de experiência em tecnologia, passando por suporte cloud, infraestrutura e arquitetura empresarial. Hoje direciono minha carreira para o desenvolvimento Full Stack Júnior com Python e TypeScript, aliado a Inteligência Artificial e cloud computing com foco em AWS.
 
-### Navegação
-- Sidebar lateral recolhível no mobile.
-- Modo Claro / Modo Escuro (preferência salva).
-- Exportar e Importar todos os dados em JSON (backup e troca de dispositivo).
+- 🐍 Aprendendo e me desenvolvendo em **Python + IA** e **TypeScript**
+- ☁️ Conhecimento intermediário em **AWS** e **Azure**
+- 🧪 Experiência com POCs usando .NET, Java, React, SQL e PostgreSQL
+- 🐧 Base em Linux, Windows Server, DNS e servidores
+- 🎯 Buscando oportunidades como **Desenvolvedora Full Stack, Python ou Cloud Júnior**
+- 📫 Fale comigo no [LinkedIn](https://linkedin.com/in/mellissasantos-br/) | Taboão da Serra, SP
 
-### Índice Central
-- Banner de **Objetivos e Focos do Ano** com barras de progresso e tags.
-- Atalhos para todos os módulos, resumo do dia e alerta de **aniversariantes do mês**.
+---
 
-### Planejamento
-- **Visão Anual:** 12 mini-calendários com feriados nacionais fixos, viagens, marcos e prazos.
-- **Visão Mensal:** foco do mês, grade ampla, prazos/marcos e aniversariantes em destaque.
-- **Visão Semanal:** prioridades da semana, colunas de segunda a domingo e bloco de **Balanço/Revisão de Domingo**.
-- **Visão Diária:** grade horária das 06h às 23h.
-- **Regra de Ouro:** toda tarefa (título, data, período/horário, categoria) aparece automaticamente nas visões Semanal e Diária, com check de concluído e comentário.
-- **Sincronizar Agenda:** link do Google Agenda ou download de arquivo `.ics` (Apple Calendar e outros).
+## ⚡ Tecnologias e Ferramentas
 
-### Aniversários e Presentes
-- Cadastro com nome, data e ideias de presente.
-- Alerta automático no Índice Central e na Visão Mensal, com link direto para as ideias da pessoa.
+**Estudando agora**
 
-### Hábitos, Saúde e Bem-Estar
-- Habit tracker mensal com porcentagem de constância.
-- Registro de sono, seletor de humor, consultas médicas e planejador de refeições (Meal Prep).
+![Python](https://img.shields.io/badge/-Python-black?style=flat-square&logo=python)
+![TypeScript](https://img.shields.io/badge/-TypeScript-black?style=flat-square&logo=typescript)
+![AWS](https://img.shields.io/badge/-AWS-black?style=flat-square&logo=amazonaws)
 
-### Espiritualidade
-- Checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
+**Cloud e Infraestrutura**
 
-### Listas & Cultura
-- Filmes e Séries (status e nota), Livros Lidos, Ideias de Presentes (integrada aos aniversariantes) e **Brain Dump** com conversão de ideia em tarefa agendada.
+![AWS](https://img.shields.io/badge/-AWS-black?style=flat-square&logo=amazonaws)
+![Azure](https://img.shields.io/badge/-Azure-black?style=flat-square&logo=microsoftazure)
+![Linux](https://img.shields.io/badge/-Linux-black?style=flat-square&logo=linux)
+![Windows Server](https://img.shields.io/badge/-Windows%20Server-black?style=flat-square&logo=windows)
+![Nginx](https://img.shields.io/badge/-Nginx-black?style=flat-square&logo=nginx)
+![Apache](https://img.shields.io/badge/-Apache-black?style=flat-square&logo=apache)
 
-### Caderno Livre
-- Páginas e fichas de projeto duplicáveis, com fundo Branco, Pautado, Pontilhado ou Quadriculado (CSS puro).
+**Desenvolvimento**
 
-### Stickers
-- Gaveta com 22 stickers em SVG (Metas, Humor, Alertas, Datas especiais, Decoração), para arrastar ou clicar e colar na Visão Semanal, na Visão Mensal e no Caderno.
+![Java](https://img.shields.io/badge/-Java-black?style=flat-square&logo=openjdk)
+![.NET](https://img.shields.io/badge/-.NET-black?style=flat-square&logo=dotnet)
+![React](https://img.shields.io/badge/-React-black?style=flat-square&logo=react)
 
-## 🧱 Stack
+**Bancos de Dados**
 
-| Tecnologia | Uso |
-|---|---|
-| Next.js 14 (App Router) | Framework e roteamento |
-| React 18 + TypeScript | Interface e tipagem |
-| Tailwind CSS 3 | Estilos e tema claro/escuro |
-| Lucide React | Ícones |
-| localStorage | Persistência de dados |
+![MySQL](https://img.shields.io/badge/-MySQL-black?style=flat-square&logo=mysql)
+![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-black?style=flat-square&logo=postgresql)
+![SQL Server](https://img.shields.io/badge/-SQL%20Server-black?style=flat-square&logo=microsoftsqlserver)
 
-## 🚀 Como rodar
+**DevOps (nível básico)**
 
-Requisitos: **Node.js 18.17+**.
+![Docker](https://img.shields.io/badge/-Docker-black?style=flat-square&logo=docker)
+![Kubernetes](https://img.shields.io/badge/-Kubernetes-black?style=flat-square&logo=kubernetes)
 
-```bash
-git clone https://github.com/SEU-USUARIO/planner.git
-cd planner
-npm install
-npm run dev
-```
+**Dados e Monitoramento**
 
-Abra http://localhost:3000.
+![Power BI](https://img.shields.io/badge/-Power%20BI-black?style=flat-square&logo=powerbi)
+![Grafana](https://img.shields.io/badge/-Grafana-black?style=flat-square&logo=grafana)
 
-Build de produção:
+---
 
-```bash
-npm run build
-npm start
-```
+## 📌 Projetos em Destaque
 
-## ☁️ Deploy na Vercel
+### [📓 Sereno My Planner](https://github.com/mrsprude/sereno-my-planner)
 
-1. Envie o projeto para um repositório no GitHub.
-2. Na Vercel, clique em **Add New → Project** e importe o repositório.
-3. Mantenha as configurações detectadas (Next.js) e clique em **Deploy**.
+Planner digital interativo que funciona no navegador, com planejamento anual, mensal, semanal e diário, hábitos e saúde, espiritualidade, aniversários, listas e caderno livre.
 
-Cada `git push` publica uma nova versão automaticamente.
+- Modo claro e escuro
+- Exportação e importação dos dados em JSON
+- Integração com agenda por link do Google Agenda ou arquivo `.ics`
 
-## 🗂️ Estrutura
+**Stack:** Next.js 14 (App Router) • React 18 • TypeScript • Tailwind CSS • localStorage
 
-```
-app/            # Rotas (App Router): /, /planejamento, /habitos, /espiritualidade,
-                #   /aniversarios, /listas, /caderno
-components/     # Dashboard, Planner, Cal, Habits, Health, Spirit, Birthdays,
-                #   BirthdayAlert, Culture, Notebook, Shell
-lib/store.tsx   # Estado global + persistência em localStorage + export/import JSON
-lib/sync.ts     # Geração de link do Google Agenda e arquivo .ics
-lib/sticker.tsx # Catálogo de stickers, gaveta e colagem
-```
+[![Sereno My Planner](https://github-readme-stats.vercel.app/api/pin/?username=mrsprude&repo=sereno-my-planner&theme=radical)](https://github.com/mrsprude/sereno-my-planner)
 
-## 💾 Sobre os dados
+---
 
-- Os dados ficam **somente no navegador** de cada dispositivo (chave `planner:v1`).
-- Limpar os dados do navegador apaga o planner. Use **Exportar JSON** para fazer backup.
-- Para levar os dados a outro aparelho, exporte em um e importe no outro.
+## 🚀 Destaques da Trajetória
 
-## ⚠️ Limitações conhecidas
+- 🏗️ POCs e estudos de caso com serviços Azure (VM, Virtual Network, WebApp, Data Factory, Azure OpenAI)
+- 🤖 Criação e apresentação de workshops internos sobre IA Generativa e Prompt Engineering
+- 📊 KPIs em Power BI e Excel para validação de padrões arquiteturais
+- 🔧 Suporte a Cloud Server Pro, VPS e servidores físicos em ambientes Linux e Windows Server
 
-- Tarefas, eventos e consultas podem ser excluídos, mas ainda não editados.
-- Feriados automáticos são apenas os nacionais fixos; Carnaval, Páscoa e Corpus Christi devem ser adicionados como evento.
-- O arrastar de stickers usa o recurso nativo do navegador e não funciona em telas de toque; nelas, use o clique com o botão 📌.
-- Não há recorrência de tarefas.
+---
 
-## 🛣️ Ideias para o futuro
+## 💼 Experiência
 
-- Edição de tarefas e eventos, e tarefas recorrentes.
-- Painel de estatísticas (hábitos, sono, humor).
-- PWA (instalar no celular) e sincronização opcional entre dispositivos.
-- Exportação de páginas do caderno em PDF.
+**Estágio em Arquitetura Empresarial — Edenred** (mai/2024 – mai/2026)
+- Estudos e criação de POCs com serviços Azure
+- Desenvolvimento de POCs com .NET, Java, React, SQL e PostgreSQL
+- Desenvolvimento e atualização do portfólio tecnológico no Brasil e no México
+- Apoio em projetos de RPA
 
-## 📄 Licença
+**Analista de Suporte — Locaweb (LWSA)** (fev/2023 – abr/2024)
+- E-mail: análise de bounces, configuração de clientes de e-mail e zona de DNS (MX, TXT, SPF, DKIM, DMARC)
+- Hospedagem e revenda: Plesk, cPanel, Let's Encrypt/AutoSSL, backup e restore de FTP e MySQL
+- Cloud e servidores dedicados: IaaS, SSL, ServiceNow, SQL Server, Grafana, iLO/iDRAC
+- Ambientes Linux (Apache, Nginx) e Windows Server (RDP, IIS)
 
-Defina a licença do seu projeto (por exemplo, MIT).
+---
+
+## 🎓 Formação
+
+- Bacharelado em Engenharia de Software — Uninter (2023 – 2028)
+- Inglês avançado | Espanhol básico
+
+---
+
+## 📈 GitHub Stats
+
+![Mellissa's GitHub stats](https://github-readme-stats.vercel.app/api?username=mrsprude&show_icons=true&theme=radical)
+![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=mrsprude&layout=compact&theme=radical)
+
+---
+
+## 📫 Como me encontrar
+
+[![LinkedIn](https://img.shields.io/badge/-LinkedIn-blue?style=flat-square&logo=linkedin)](https://linkedin.com/in/mellissasantos-br/)
+[![Email](https://img.shields.io/badge/-Email-red?style=flat-square&logo=gmail)](mailto:mrsantosdevops@gmail.com)
+
+> "Aprendendo todos os dias e construindo soluções, um commit por vez."
