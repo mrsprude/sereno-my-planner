@@ -5,7 +5,7 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 ## ✨ Funcionalidades
 
 ### Conta e sincronização
-- Login com **link mágico por e-mail** (Gmail, iCloud, Outlook e outros), **Google** e **Microsoft**.
+- Login com **link mágico por e-mail** (Gmail, iCloud, Outlook e outros), **Google**.
 - Dados salvos na conta (uma linha por usuário, protegida por Row Level Security) e acessíveis em qualquer aparelho.
 - Na primeira entrada, os dados locais sobem para a conta. Ao sair, o navegador é limpo para não misturar dados entre pessoas.
 - Sem conta, o planner continua funcionando 100% no `localStorage`.
@@ -63,7 +63,7 @@ Abra http://localhost:3000. Sem as variáveis de ambiente, o planner roda normal
 1. Crie um projeto em [supabase.com](https://supabase.com).
 2. No **SQL Editor**, rode o conteúdo de `supabase/schema.sql` (cria a tabela `planner_data` com regras de acesso por usuário).
 3. Em **Authentication → URL Configuration**, defina o **Site URL** (endereço do site) e adicione em **Redirect URLs** o endereço com `/**` e `http://localhost:3000/**`.
-4. (Opcional) Ative **Google** e **Azure (Microsoft)** em **Authentication → Providers**, usando o Client ID e o Secret criados no Google Cloud e no Microsoft Entra, com a callback `https://SEU-PROJETO.supabase.co/auth/v1/callback`.
+4. (Opcional) Ative o **Google** em **Authentication → Providers**, usando o Client ID e o Secret criados no Google Cloud, com a callback `https://SEU-PROJETO.supabase.co/auth/v1/callback`.
 5. Copie a **Project URL** e a **Publishable key** (Settings → API Keys) para as variáveis:
 
 ```
@@ -99,7 +99,7 @@ supabase/       # schema.sql
 - Tarefas, eventos e consultas podem ser excluídos, mas ainda não editados; não há recorrência.
 - Feriados automáticos são só os nacionais fixos.
 - O arrastar de stickers não funciona em telas de toque (use o clique com o botão 📌).
-- O login com Apple ainda não está disponível. Contas iCloud entram pelo link mágico.
+- Login com Microsoft e Apple ainda não estão disponíveis. Contas Outlook e iCloud entram pelo link mágico.
 - A sincronização grava o planner inteiro; edições simultâneas em dois aparelhos podem sobrescrever uma à outra (vale a última).
 
 ## 🛣️ Próximos passos

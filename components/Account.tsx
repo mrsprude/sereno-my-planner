@@ -12,4 +12,4 @@ export default function Account(){
     <input type="email" required className="inp w-full" placeholder="seu@email.com (Gmail, iCloud, Outlook…)" value={email} onChange={e=>setEmail(e.target.value)}/>
     <button className="btn btn-p w-full justify-center">Receber link de acesso</button>{msg&&<p className="text-xs text-zinc-600 dark:text-zinc-300">{msg}</p>}</form>
    <div className="flex items-center gap-2 text-xs text-zinc-500"><hr className="flex-1 border-zinc-200 dark:border-zinc-700"/>ou<hr className="flex-1 border-zinc-200 dark:border-zinc-700"/></div>
-   <div className="grid gap-2"><button className="btn justify-center" onClick={()=>oauth("google")}>Continuar com Google</button><button className="btn justify-center" onClick={()=>oauth("azure")}>Continuar com Microsoft</button></div></div></div>}</>}
+   <div className="grid gap-2"><button className="btn justify-center" onClick={()=>oauth("google")}>Continuar com Google</button></div></div></div>}</>}
