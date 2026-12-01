@@ -1,117 +1,113 @@
-# Olá, eu sou a Mellissa! 👋
+# 📓 Planner Digital
 
-**Estudante de Engenharia de Software | Full Stack em formação | Python • TypeScript • AWS • IA**
+Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** e **Lucide React**, com visual editorial em tons de creme e terracota (modo claro e escuro). Funciona sem conta, salvando tudo no navegador, e, ao entrar com uma conta, sincroniza os dados na nuvem com **Supabase**. Pronto para deploy na **Vercel**.
 
-Tenho mais de 3 anos de experiência em tecnologia, passando por suporte cloud, infraestrutura e arquitetura empresarial. Hoje direciono minha carreira para o desenvolvimento Full Stack Júnior com Python e TypeScript, aliado a Inteligência Artificial e cloud computing com foco em AWS.
+## ✨ Funcionalidades
 
-- 🐍 Aprendendo e me desenvolvendo em **Python + IA** e **TypeScript**
-- ☁️ Conhecimento intermediário em **AWS** e **Azure**
-- 🧪 Experiência com POCs usando .NET, Java, React, SQL e PostgreSQL
-- 🐧 Base em Linux, Windows Server, DNS e servidores
-- 🎯 Buscando oportunidades como **Desenvolvedora Full Stack, Python ou Cloud Júnior**
-- 📫 Fale comigo no [LinkedIn](https://linkedin.com/in/mellissasantos-br/) | Taboão da Serra, SP
+### Conta e sincronização
+- Login com **link mágico por e-mail** (Gmail, iCloud, Outlook e outros), **Google** e **Microsoft**.
+- Dados salvos na conta (uma linha por usuário, protegida por Row Level Security) e acessíveis em qualquer aparelho.
+- Na primeira entrada, os dados locais sobem para a conta. Ao sair, o navegador é limpo para não misturar dados entre pessoas.
+- Sem conta, o planner continua funcionando 100% no `localStorage`.
+- Exportar e Importar JSON (backup). O Importar também reconhece o formato de backups de versões anteriores do planner.
 
----
+### Índice Central
+- Data do dia, botão de nova tarefa e **Foco do Ano**: tags de foco e **objetivos** em cards, cada um com **tag, data limite** (com aviso "faltam Nd" ou "atrasado") e barra de progresso.
+- Resumo do dia (tarefas, hábitos e sono), aniversariantes do mês e atalhos rápidos.
 
-## ⚡ Tecnologias e Ferramentas
+### Planejamento
+- **Anual:** 12 mini-calendários com feriados nacionais fixos, viagens, marcos e prazos.
+- **Mensal:** foco do mês, grade ampla, prazos/marcos e aniversariantes.
+- **Semanal:** prioridades da semana, colunas de segunda a domingo e Balanço/Revisão de Domingo.
+- **Diária:** grade horária das 06h às 23h.
+- Toda tarefa (título, data, período/horário, categoria) aparece automaticamente nas visões Semanal e Diária, com check e comentário.
+- **Sincronizar Agenda:** link do Google Agenda ou arquivo `.ics` (Apple Calendar e outros).
 
-**Estudando agora**
+### Aniversários e Presentes
+- Cadastro com nome, data e ideias de presente, com alerta automático no mês e link direto para as ideias.
 
-![Python](https://img.shields.io/badge/-Python-black?style=flat-square&logo=python)
-![TypeScript](https://img.shields.io/badge/-TypeScript-black?style=flat-square&logo=typescript)
-![AWS](https://img.shields.io/badge/-AWS-black?style=flat-square&logo=amazonaws)
+### Hábitos, Saúde e Espiritualidade
+- Habit tracker mensal com porcentagem, registro de sono e humor, consultas e Meal Prep semanal.
+- Checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
 
-**Cloud e Infraestrutura**
+### Listas & Cultura e Caderno Livre
+- Filmes e Séries (status e nota), Livros Lidos, Ideias de Presentes e **Brain Dump** (ideia vira tarefa agendada).
+- Páginas e fichas de projeto duplicáveis, com fundo Branco, Pautado, Pontilhado ou Quadriculado.
+- **Stickers:** gaveta com 22 stickers em SVG para colar nos dias da Visão Semanal e Mensal e nas páginas do caderno.
 
-![AWS](https://img.shields.io/badge/-AWS-black?style=flat-square&logo=amazonaws)
-![Azure](https://img.shields.io/badge/-Azure-black?style=flat-square&logo=microsoftazure)
-![Linux](https://img.shields.io/badge/-Linux-black?style=flat-square&logo=linux)
-![Windows Server](https://img.shields.io/badge/-Windows%20Server-black?style=flat-square&logo=windows)
-![Nginx](https://img.shields.io/badge/-Nginx-black?style=flat-square&logo=nginx)
-![Apache](https://img.shields.io/badge/-Apache-black?style=flat-square&logo=apache)
+## 🧱 Stack
 
-**Desenvolvimento**
+| Tecnologia | Uso |
+|---|---|
+| Next.js 14 (App Router), React 18, TypeScript | Framework e interface |
+| Tailwind CSS 3, Lucide React | Estilos, tema e ícones |
+| Supabase (Auth + Postgres) | Login e sincronização |
+| localStorage | Funcionamento offline e sem conta |
 
-![Java](https://img.shields.io/badge/-Java-black?style=flat-square&logo=openjdk)
-![.NET](https://img.shields.io/badge/-.NET-black?style=flat-square&logo=dotnet)
-![React](https://img.shields.io/badge/-React-black?style=flat-square&logo=react)
+## 🚀 Como rodar
 
-**Bancos de Dados**
+Requisitos: **Node.js 18.17+**.
 
-![MySQL](https://img.shields.io/badge/-MySQL-black?style=flat-square&logo=mysql)
-![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-black?style=flat-square&logo=postgresql)
-![SQL Server](https://img.shields.io/badge/-SQL%20Server-black?style=flat-square&logo=microsoftsqlserver)
+```bash
+git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+cd SEU-REPOSITORIO
+npm install
+cp .env.local.example .env.local   # preencha com os valores do seu Supabase
+npm run dev
+```
 
-**DevOps (nível básico)**
+Abra http://localhost:3000. Sem as variáveis de ambiente, o planner roda normalmente, só sem o botão de login.
 
-![Docker](https://img.shields.io/badge/-Docker-black?style=flat-square&logo=docker)
-![Kubernetes](https://img.shields.io/badge/-Kubernetes-black?style=flat-square&logo=kubernetes)
+## 🔐 Configurar o Supabase
 
-**Dados e Monitoramento**
+1. Crie um projeto em [supabase.com](https://supabase.com).
+2. No **SQL Editor**, rode o conteúdo de `supabase/schema.sql` (cria a tabela `planner_data` com regras de acesso por usuário).
+3. Em **Authentication → URL Configuration**, defina o **Site URL** (endereço do site) e adicione em **Redirect URLs** o endereço com `/**` e `http://localhost:3000/**`.
+4. (Opcional) Ative **Google** e **Azure (Microsoft)** em **Authentication → Providers**, usando o Client ID e o Secret criados no Google Cloud e no Microsoft Entra, com a callback `https://SEU-PROJETO.supabase.co/auth/v1/callback`.
+5. Copie a **Project URL** e a **Publishable key** (Settings → API Keys) para as variáveis:
 
-![Power BI](https://img.shields.io/badge/-Power%20BI-black?style=flat-square&logo=powerbi)
-![Grafana](https://img.shields.io/badge/-Grafana-black?style=flat-square&logo=grafana)
+```
+NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
 
----
+> A URL e a publishable key são públicas por natureza. **Nunca** coloque a *secret key* nem Client Secrets no código ou no GitHub. O arquivo `.env.local` está no `.gitignore`.
 
-## 📌 Projetos em Destaque
+## ☁️ Deploy na Vercel
 
-### [📓 Sereno My Planner](https://github.com/mrsprude/sereno-my-planner)
+1. Envie o projeto para o GitHub e importe na Vercel (**Add New → Project**).
+2. Em **Settings → Environment Variables**, cadastre as duas variáveis acima (tipo *Config*, pois têm o prefixo `NEXT_PUBLIC_`).
+3. Faça o deploy. Cada `git push` na `main` publica uma nova versão. Se alterar variáveis depois, faça um novo deploy.
 
-Planner digital interativo que funciona no navegador, com planejamento anual, mensal, semanal e diário, hábitos e saúde, espiritualidade, aniversários, listas e caderno livre.
+## 🗂️ Estrutura
 
-- Modo claro e escuro
-- Exportação e importação dos dados em JSON
-- Integração com agenda por link do Google Agenda ou arquivo `.ics`
+```
+app/            # Rotas: /, /planejamento, /habitos, /espiritualidade,
+                #   /aniversarios, /listas, /caderno
+components/     # Dashboard, Planner, Cal, Habits, Health, Spirit, Birthdays,
+                #   BirthdayAlert, Culture, Notebook, Account, Shell
+lib/store.tsx   # Estado global, localStorage, sincronização e auth
+lib/supabase.ts # Cliente do Supabase
+lib/migrate.ts  # Conversão de backups de versões anteriores
+lib/sync.ts     # Google Agenda e arquivo .ics
+lib/sticker.tsx # Catálogo e colagem de stickers
+supabase/       # schema.sql
+```
 
-**Stack:** Next.js 14 (App Router) • React 18 • TypeScript • Tailwind CSS • localStorage
+## ⚠️ Limitações conhecidas
 
-[![Sereno My Planner](https://github-readme-stats.vercel.app/api/pin/?username=mrsprude&repo=sereno-my-planner&theme=radical)](https://github.com/mrsprude/sereno-my-planner)
+- Tarefas, eventos e consultas podem ser excluídos, mas ainda não editados; não há recorrência.
+- Feriados automáticos são só os nacionais fixos.
+- O arrastar de stickers não funciona em telas de toque (use o clique com o botão 📌).
+- O login com Apple ainda não está disponível. Contas iCloud entram pelo link mágico.
+- A sincronização grava o planner inteiro; edições simultâneas em dois aparelhos podem sobrescrever uma à outra (vale a última).
 
----
+## 🛣️ Próximos passos
 
-## 🚀 Destaques da Trajetória
+- Lembretes por e-mail (consultas, aniversários e prazos).
+- PWA e notificações push no celular.
+- Edição de tarefas, recorrência e painel de estatísticas.
 
-- 🏗️ POCs e estudos de caso com serviços Azure (VM, Virtual Network, WebApp, Data Factory, Azure OpenAI)
-- 🤖 Criação e apresentação de workshops internos sobre IA Generativa e Prompt Engineering
-- 📊 KPIs em Power BI e Excel para validação de padrões arquiteturais
-- 🔧 Suporte a Cloud Server Pro, VPS e servidores físicos em ambientes Linux e Windows Server
+## 📄 Licença
 
----
-
-## 💼 Experiência
-
-**Estágio em Arquitetura Empresarial — Edenred** (mai/2024 – mai/2026)
-- Estudos e criação de POCs com serviços Azure
-- Desenvolvimento de POCs com .NET, Java, React, SQL e PostgreSQL
-- Desenvolvimento e atualização do portfólio tecnológico no Brasil e no México
-- Apoio em projetos de RPA
-
-**Analista de Suporte — Locaweb (LWSA)** (fev/2023 – abr/2024)
-- E-mail: análise de bounces, configuração de clientes de e-mail e zona de DNS (MX, TXT, SPF, DKIM, DMARC)
-- Hospedagem e revenda: Plesk, cPanel, Let's Encrypt/AutoSSL, backup e restore de FTP e MySQL
-- Cloud e servidores dedicados: IaaS, SSL, ServiceNow, SQL Server, Grafana, iLO/iDRAC
-- Ambientes Linux (Apache, Nginx) e Windows Server (RDP, IIS)
-
----
-
-## 🎓 Formação
-
-- Bacharelado em Engenharia de Software — Uninter (2023 – 2028)
-- Inglês avançado | Espanhol básico
-
----
-
-## 📈 GitHub Stats
-
-![Mellissa's GitHub stats](https://github-readme-stats.vercel.app/api?username=mrsprude&show_icons=true&theme=radical)
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=mrsprude&layout=compact&theme=radical)
-
----
-
-## 📫 Como me encontrar
-
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-blue?style=flat-square&logo=linkedin)](https://linkedin.com/in/mellissasantos-br/)
-[![Email](https://img.shields.io/badge/-Email-red?style=flat-square&logo=gmail)](mailto:mrsantosdevops@gmail.com)
-
-> "Aprendendo todos os dias e construindo soluções, um commit por vez."
+Defina a licença do seu projeto (por exemplo, MIT).
