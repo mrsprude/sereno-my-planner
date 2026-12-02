@@ -1,0 +1,17 @@
+// Para avisar os usuários de uma atualização: adicione um novo item NO TOPO desta lista,
+// com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
+export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
+export const RELEASES:Release[]=[
+ {id:"2026-12-02",date:"02/12/2026",title:"Moodboard do Ano",items:[
+  {icon:"🖼️",title:"Moodboard do Ano",text:"Monte um mural com fotos, frases, cores e stickers. Arraste para posicionar e puxe a bolinha do canto para mudar o tamanho. As fotos exigem login e ficam guardadas só para você."},
+  {icon:"🔄",title:"Girar itens",text:"Selecione um item e arraste a bolinha de cima para girar, ou use os botões ↺ e ↻ no painel."},
+  {icon:"✨",title:"Aviso de novidades",text:"Sempre que o planner ganhar algo novo, você verá um aviso como este. Para rever, use o botão Novidades no menu."}]},
+ {id:"2026-12-01",date:"01/12/2026",title:"Aniversários e tarefas",items:[
+  {icon:"🎂",title:"Aniversários por mês",text:"Os aniversários agora aparecem em cards, um por mês. Clique no nome para editar dia, mês ou ideias de presente, sem precisar apagar. O ano não é mais necessário."},
+  {icon:"✏️",title:"Editar tarefas",text:"Use o lápis no card da tarefa para mudar título, data, horário e categoria."},
+  {icon:"↔️",title:"Mover tarefas entre dias",text:"Na Visão Semanal, arraste o card pelo ícone ⋮⋮ para outro dia. Na Visão Diária, arraste para outro horário. No celular, use o lápis e os botões ‹ dia e dia ›."}]},
+ {id:"2026-11-29",date:"29/11/2026",title:"Conta, app e lembretes",items:[
+  {icon:"☁️",title:"Entrar na conta",text:"Entre com e-mail ou Google para salvar seus dados na nuvem e usar o planner em qualquer aparelho."},
+  {icon:"📲",title:"Instalar como app",text:"Use o botão Instalar app no menu para ter o planner na tela do celular ou do computador."},
+  {icon:"📧",title:"Lembretes por e-mail",text:"Logada, ative Lembretes por e-mail no menu para receber avisos de consultas, prazos e aniversários."}]}
+];

@@ -41,6 +41,10 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 - Páginas e fichas de projeto duplicáveis, com fundo Branco, Pautado, Pontilhado ou Quadriculado.
 - **Stickers:** gaveta com 22 stickers em SVG para colar nos dias da Visão Semanal e Mensal e nas páginas do caderno.
 
+## 📣 Avisos de novidades
+
+A cada atualização, o planner mostra uma janela "Novidades" uma única vez para cada pessoa (e o botão **Novidades** no menu permite rever). Para anunciar uma atualização, adicione um novo item **no topo** da lista em `lib/changelog.ts`, com um `id` novo e uma explicação curta.
+
 ## 🧱 Stack
 
 | Tecnologia | Uso |
