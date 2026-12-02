@@ -2,6 +2,8 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-02-baixar",date:"02/12/2026",title:"Baixe o seu moodboard",items:[
+  {icon:"⬇️",title:"Baixar o moodboard",text:"No Moodboard, clique em Baixar para salvar o seu mural como uma imagem (PNG) em alta qualidade. Ótimo para usar de papel de parede ou compartilhar."}]},
  {id:"2026-12-02",date:"02/12/2026",title:"Moodboard do Ano",items:[
   {icon:"🖼️",title:"Moodboard do Ano",text:"Monte um mural com fotos, frases, cores e stickers. Arraste para posicionar e puxe a bolinha do canto para mudar o tamanho. As fotos exigem login e ficam guardadas só para você."},
   {icon:"🔄",title:"Girar itens",text:"Selecione um item e arraste a bolinha de cima para girar, ou use os botões ↺ e ↻ no painel."},
