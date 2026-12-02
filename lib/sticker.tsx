@@ -16,7 +16,7 @@ export function useStickers(){
  const {data,set}=useStore(),{active}=useStk();
  const add=(k:string,id:string)=>set(d=>({...d,stickers:{...d.stickers,[k]:[...(d.stickers[k]||[]),id]}}));
  const rm=(k:string,i:number)=>set(d=>({...d,stickers:{...d.stickers,[k]:(d.stickers[k]||[]).filter((_,j)=>j!==i)}}));
- const drop=(k:string)=>({onDragOver:(e:React.DragEvent)=>e.preventDefault(),onDrop:(e:React.DragEvent)=>{e.preventDefault();const s=e.dataTransfer.getData("sticker");if(s)add(k,s)}});
+ const drop=(k:string)=>({onDragOver:(e:React.DragEvent)=>e.preventDefault(),onDrop:(e:React.DragEvent)=>{e.preventDefault();const t=e.dataTransfer.getData("task");if(t&&k.startsWith("day:")){set(d=>({...d,tasks:d.tasks.map(x=>x.id===t?{...x,date:k.slice(4)}:x)}));return}const s=e.dataTransfer.getData("sticker");if(s)add(k,s)}});
  return {data,active,add,rm,drop}}
 export function Placed({k}:{k:string}){const {data,rm}=useStickers();const l=data.stickers[k]||[];return l.length?<span className="flex flex-wrap gap-1">{l.map((s,i)=><span key={i} role="button" title="Clique para remover" onClick={e=>{e.stopPropagation();rm(k,i)}}><Sticker id={s} size={20}/></span>)}</span>:null}
 export function StickerDrawer(){
