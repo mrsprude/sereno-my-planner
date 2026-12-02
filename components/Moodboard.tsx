@@ -1,0 +1,38 @@
+"use client";
+import {useEffect,useRef,useState} from "react";import {ImagePlus,Type,Square,Smile,Trash2,ChevronLeft,ChevronRight,Layers} from "lucide-react";
+import {useStore,uid,BoardItem} from "@/lib/store";import {supabase} from "@/lib/supabase";import {STK} from "@/lib/sticker";
+const COLORS=["#e6efe3","#f3e0d6","#e8c4b1","#fbf1ec","#d5e2d0","#b0472a"],cl=(v:number,a:number,b:number)=>Math.min(b,Math.max(a,v));
+async function shrink(f:File):Promise<Blob>{const b=await createImageBitmap(f),k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d")!.drawImage(b,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(new Error("falha ao processar a imagem")),"image/jpeg",.82))}
+export default function Moodboard(){
+ const {data,set,ready,user}=useStore(),[year,setYear]=useState(new Date().getFullYear()),[sel,setSel]=useState<string|null>(null),[tray,setTray]=useState(false),[msg,setMsg]=useState(""),[urls,setUrls]=useState<Record<string,string>>({}),board=useRef<HTMLDivElement>(null),fileRef=useRef<HTMLInputElement>(null);
+ const items:BoardItem[]=data.board?.[year]||[],key=items.map(i=>i.src||"").join("|");
+ useEffect(()=>{if(!supabase||!user)return;const need=items.filter(i=>i.type==="img"&&i.src&&!urls[i.src]).map(i=>i.src!);if(!need.length)return;
+  supabase.storage.from("moodboard").createSignedUrls(need,21600).then(({data:r})=>{if(!r)return;setUrls(u=>{const n={...u};r.forEach((x:any)=>{if(x.path&&x.signedUrl)n[x.path]=x.signedUrl});return n})})},[key,user?.id]);
+ if(!ready)return null;
+ const put=(f:(l:BoardItem[])=>BoardItem[])=>set(d=>({...d,board:{...d.board,[year]:f(d.board?.[year]||[])}}));
+ const upd=(id:string,p:Partial<BoardItem>)=>put(l=>l.map(i=>i.id===id?{...i,...p}:i));
+ const add=(p:Partial<BoardItem>)=>{const id=uid();put(l=>[...l,{id,type:"text",x:30+Math.random()*20,y:30+Math.random()*20,w:20,z:Math.max(0,...l.map(i=>i.z))+1,...p}]);setSel(id)};
+ const upload=async(file:File)=>{if(!supabase||!user){setMsg("Entre na conta para enviar fotos.");return}
+  setMsg("Enviando…");try{const path=`${user.id}/${uid()}.jpg`,{error}=await supabase.storage.from("moodboard").upload(path,await shrink(file),{contentType:"image/jpeg"});if(error)throw error;add({type:"img",src:path,w:28});setMsg("")}catch(e:any){setMsg("Erro ao enviar: "+(e.message||e))}};
+ const drag=(e:React.PointerEvent,it:BoardItem,mode:"move"|"size")=>{e.preventDefault();e.stopPropagation();setSel(it.id);
+  const r=board.current!.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,o={...it};
+  const mv=(ev:PointerEvent)=>{const dx=(ev.clientX-sx)/r.width*100,dy=(ev.clientY-sy)/r.height*100;upd(it.id,mode==="move"?{x:cl(o.x+dx,-5,95),y:cl(o.y+dy,-5,95)}:{w:Math.max(6,o.w+dx),...(it.type==="color"?{h:Math.max(4,(o.h||10)+dy)}:{})})};
+  const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};addEventListener("pointermove",mv);addEventListener("pointerup",up)};
+ const s=items.find(i=>i.id===sel);
+ const remove=()=>{if(!s)return;if(s.type==="img"&&s.src&&supabase)supabase.storage.from("moodboard").remove([s.src]);put(l=>l.filter(i=>i.id!==s.id));setSel(null)};
+ return <div className="max-w-6xl space-y-4"><div className="flex items-end justify-between gap-3 flex-wrap"><div><div className="eyebrow">Visão do ano</div><h1 className="text-3xl md:text-4xl">Moodboard {year}</h1></div>
+   <div className="flex items-center gap-1"><button className="btn !p-2" onClick={()=>setYear(year-1)} aria-label="Ano anterior"><ChevronLeft size={14}/></button><button className="btn !p-2" onClick={()=>setYear(year+1)} aria-label="Próximo ano"><ChevronRight size={14}/></button></div></div>
+  <div className="flex flex-wrap gap-2 items-center"><button className="btn" onClick={()=>fileRef.current?.click()}><ImagePlus size={14}/>Foto</button><input ref={fileRef} type="file" accept="image/*" hidden onChange={e=>{const f=e.target.files?.[0];if(f)upload(f);e.target.value=""}}/>
+   <button className="btn" onClick={()=>add({type:"text",text:"Minha palavra do ano",w:30})}><Type size={14}/>Frase</button><button className="btn" onClick={()=>add({type:"color",color:COLORS[Math.floor(Math.random()*COLORS.length)],w:18,h:18})}><Square size={14}/>Cor</button><button className="btn" onClick={()=>setTray(!tray)}><Smile size={14}/>Sticker</button>{msg&&<span className="text-xs text-zinc-600 dark:text-zinc-300">{msg}</span>}</div>
+  {tray&&<div className="card flex flex-wrap gap-2 !p-3">{STK.map(k=>{const I=k.I;return <button key={k.id} title={k.id} onClick={()=>add({type:"sticker",sid:k.id,w:8})} className={`grid h-9 w-9 place-items-center rounded-full text-white ${k.c}`}><I size={18}/></button>})}</div>}
+  {s&&<div className="card flex flex-wrap items-center gap-2 !p-3 text-sm"><span className="text-zinc-500">Selecionado:</span>
+   {s.type==="text"&&<input className="inp flex-1 min-w-48" value={s.text||""} onChange={e=>upd(s.id,{text:e.target.value})}/>}{s.type==="color"&&<input type="color" value={s.color||"#e6efe3"} onChange={e=>upd(s.id,{color:e.target.value})}/>}
+   <button className="btn" onClick={()=>upd(s.id,{z:Math.max(...items.map(i=>i.z))+1})}><Layers size={14}/>Trazer p/ frente</button><button className="btn text-red-600" onClick={remove}><Trash2 size={14}/>Excluir</button></div>}
+  <div ref={board} onPointerDown={()=>setSel(null)} className="relative w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#fffdfa] dark:bg-zinc-900 aspect-[3/4] md:aspect-[4/3] [container-type:inline-size]" style={{backgroundImage:"radial-gradient(rgba(148,163,184,.45) 1px,transparent 1px)",backgroundSize:"22px 22px"}}>
+   {items.length===0&&<p className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-zinc-500">Comece com fotos, frases, cores e stickers. Arraste para posicionar e use a bolinha do canto para redimensionar.</p>}
+   {items.map(it=>{const st=STK.find(k=>k.id===it.sid);return <div key={it.id} onPointerDown={e=>drag(e,it,"move")} style={{left:it.x+"%",top:it.y+"%",width:it.w+"%",zIndex:it.z,touchAction:"none",...(it.type==="color"?{height:(it.h||10)+"%"}:{})}} className={`absolute cursor-move select-none ${sel===it.id?"outline outline-2 outline-indigo-500":""}`}>
+    {it.type==="img"&&(urls[it.src||""]?<img src={urls[it.src||""]} alt="" draggable={false} className="w-full rounded-lg shadow-md pointer-events-none"/>:<div className="aspect-[4/3] rounded-lg bg-zinc-200 dark:bg-zinc-700 grid place-items-center text-xs">{user?"Carregando…":"Entre para ver a foto"}</div>)}
+    {it.type==="text"&&<div style={{fontSize:`${it.w*0.11}cqw`,lineHeight:1.15}} className="font-serif font-semibold break-words">{it.text}</div>}
+    {it.type==="color"&&<div className="h-full w-full rounded-xl" style={{background:it.color}}/>}
+    {it.type==="sticker"&&st&&<div className={`grid aspect-square w-full place-items-center rounded-full text-white shadow ${st.c}`}><st.I className="h-3/5 w-3/5"/></div>}
+    {sel===it.id&&<span onPointerDown={e=>drag(e,it,"size")} className="absolute -right-2 -bottom-2 h-4 w-4 rounded-full bg-indigo-600 cursor-nwse-resize"/>}</div>})}</div></div>}

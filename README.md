@@ -33,6 +33,9 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 - Habit tracker mensal com porcentagem, registro de sono e humor, consultas e Meal Prep semanal.
 - Checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
 
+### Moodboard do Ano
+- Mural livre por ano: fotos (upload na nuvem, privado por usuário), frases, blocos de cor e stickers, com arrastar e redimensionar (mouse e toque). Requer rodar `supabase/moodboard.sql`.
+
 ### Listas & Cultura e Caderno Livre
 - Filmes e Séries (status e nota), Livros Lidos, Ideias de Presentes e **Brain Dump** (ideia vira tarefa agendada).
 - Páginas e fichas de projeto duplicáveis, com fundo Branco, Pautado, Pontilhado ou Quadriculado.

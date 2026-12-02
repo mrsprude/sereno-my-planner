@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";import {usePathname} from "next/navigation";import {useState,useRef} from "react";
-import {BookOpen,LayoutGrid,CalendarDays,HeartPulse,Sparkles,ListChecks,NotebookPen,Cake,Menu,Sun,Moon,Download,Upload} from "lucide-react";
+import {BookOpen,LayoutGrid,CalendarDays,HeartPulse,Sparkles,ListChecks,NotebookPen,Cake,Palette,Menu,Sun,Moon,Download,Upload} from "lucide-react";
 import Account from "./Account";import InstallApp from "./InstallApp";import {useStore} from "@/lib/store";import {StickerDrawer} from "@/lib/sticker";
-const N=[["/","Índice Central",LayoutGrid],["/planejamento","Planejamento",CalendarDays],["/habitos","Hábitos & Saúde",HeartPulse],["/espiritualidade","Espiritualidade",Sparkles],["/listas","Listas & Cultura",ListChecks],["/aniversarios","Aniversários",Cake],["/caderno","Caderno Livre",NotebookPen]] as const;
+const N=[["/","Índice Central",LayoutGrid],["/planejamento","Planejamento",CalendarDays],["/habitos","Hábitos & Saúde",HeartPulse],["/espiritualidade","Espiritualidade",Sparkles],["/listas","Listas & Cultura",ListChecks],["/moodboard","Moodboard",Palette],["/aniversarios","Aniversários",Cake],["/caderno","Caderno Livre",NotebookPen]] as const;
 export default function Shell({children}:{children:React.ReactNode}){
  const p=usePathname(),[o,setO]=useState(false),{dark,toggleDark,exportJson,importJson}=useStore(),ref=useRef<HTMLInputElement>(null);
  const Logo=<div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-600 text-white"><BookOpen size={20}/></div><div><div className="font-serif text-lg font-semibold leading-tight">Planner</div><div className="text-xs text-zinc-500">Digital & Interativo</div></div></div>;
