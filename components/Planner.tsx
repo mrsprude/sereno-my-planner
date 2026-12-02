@@ -1,16 +1,16 @@
 "use client";
-import {useState,useEffect} from "react";import {Check,MessageSquare,Trash2,CalendarPlus,Download} from "lucide-react";
+import {useState,useEffect} from "react";import {Pencil,Check,MessageSquare,Trash2,CalendarPlus,Download} from "lucide-react";
 import {EventForm,EventList,MiniMonth,evOn,KIND,pad} from "./Cal";import BirthdayAlert from "./BirthdayAlert";import {Placed,useStickers} from "@/lib/sticker";import {useStore,uid,dstr,CATS,SLOTS,slotHour,Task} from "@/lib/store";import {googleUrl,downloadIcs} from "@/lib/sync";
 const MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],DIA=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 const slotLabel=(s:string)=>SLOTS.find(x=>x[0]===s)?.[1];
 export function TaskCard({t}:{t:Task}){
- const {set}=useStore(),[o,setO]=useState(false),up=(p:Partial<Task>)=>set(d=>({...d,tasks:d.tasks.map(x=>x.id===t.id?{...x,...p}:x)}));
+ const {set}=useStore(),[o,setO]=useState(false),[ed,setEd]=useState(false),up=(p:Partial<Task>)=>set(d=>({...d,tasks:d.tasks.map(x=>x.id===t.id?{...x,...p}:x)}));
  return <div className="rounded-lg border dark:border-zinc-700 p-2 text-sm bg-white dark:bg-zinc-900">
   <div className="flex items-center gap-2"><button onClick={()=>up({done:!t.done})} className={`h-5 w-5 rounded border grid place-items-center ${t.done?"bg-indigo-600 border-indigo-600 text-white":""}`}>{t.done&&<Check size={12}/>}</button>
    <div className={`flex-1 min-w-0 ${t.done?"line-through opacity-50":""}`}><div className="truncate">{t.title}</div><div className="text-xs opacity-60">{slotLabel(t.slot)} · {t.category}</div></div>
-   <button onClick={()=>setO(!o)} title="Comentário"><MessageSquare size={14} className={t.note?"text-indigo-500":""}/></button>
+   <button onClick={()=>setEd(!ed)} title="Editar"><Pencil size={14}/></button><button onClick={()=>setO(!o)} title="Comentário"><MessageSquare size={14} className={t.note?"text-indigo-500":""}/></button>
    <button onClick={()=>set(d=>({...d,tasks:d.tasks.filter(x=>x.id!==t.id)}))}><Trash2 size={14}/></button></div>
-  {o&&<textarea className="inp w-full mt-2" rows={2} placeholder="Como foi?" value={t.note} onChange={e=>up({note:e.target.value})}/>}</div>}
+  {ed&&<div className="mt-2 flex flex-wrap gap-2"><input className="inp flex-1 min-w-32" value={t.title} onChange={e=>up({title:e.target.value})}/><input type="date" className="inp" value={t.date} onChange={e=>e.target.value&&up({date:e.target.value})}/><select className="inp dark:bg-zinc-900" value={t.slot} onChange={e=>up({slot:e.target.value})}>{SLOTS.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><select className="inp dark:bg-zinc-900" value={t.category} onChange={e=>up({category:e.target.value})}>{[...new Set([...CATS,t.category])].map(c=><option key={c}>{c}</option>)}</select><button className="btn btn-p" onClick={()=>setEd(false)}>OK</button></div>}{o&&<textarea className="inp w-full mt-2" rows={2} placeholder="Como foi?" value={t.note} onChange={e=>up({note:e.target.value})}/>}</div>}
 function Form({date}:{date:string}){
  const {set}=useStore(),[f,setF]=useState({title:"",date,slot:"manha",category:CATS[0]});
  return <form className="card flex flex-wrap gap-2 items-end" onSubmit={e=>{e.preventDefault();if(!f.title.trim())return;set(d=>({...d,tasks:[...d.tasks,{id:uid(),...f,done:false,note:""}]}));setF({...f,title:""})}}>

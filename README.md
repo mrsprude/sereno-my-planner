@@ -9,6 +9,8 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 - Dados salvos na conta (uma linha por usuário, protegida por Row Level Security) e acessíveis em qualquer aparelho.
 - Na primeira entrada, os dados locais sobem para a conta. Ao sair, o navegador é limpo para não misturar dados entre pessoas.
 - Sem conta, o planner continua funcionando 100% no `localStorage`.
+- **App instalável (PWA)** em computador, Android e iPhone, com funcionamento offline básico.
+- **Lembretes por e-mail** (consultas, prazos, aniversários) via Vercel Cron + Resend, opcionais por usuário.
 - Exportar e Importar JSON (backup). O Importar também reconhece o formato de backups de versões anteriores do planner.
 
 ### Índice Central
@@ -96,7 +98,7 @@ supabase/       # schema.sql
 
 ## ⚠️ Limitações conhecidas
 
-- Tarefas, eventos e consultas podem ser excluídos, mas ainda não editados; não há recorrência.
+- Tarefas podem ser editadas (título, data, horário e categoria); eventos e consultas só podem ser excluídos. Não há recorrência.
 - Feriados automáticos são só os nacionais fixos.
 - O arrastar de stickers não funciona em telas de toque (use o clique com o botão 📌).
 - Login com Microsoft e Apple ainda não estão disponíveis. Contas Outlook e iCloud entram pelo link mágico.
@@ -105,7 +107,7 @@ supabase/       # schema.sql
 ## 🛣️ Próximos passos
 
 - Lembretes por e-mail (consultas, aniversários e prazos).
-- PWA e notificações push no celular.
+- Notificações push no celular.
 - Edição de tarefas, recorrência e painel de estatísticas.
 
 ## 📄 Licença
