@@ -1,13 +1,13 @@
 "use client";
-import {useState,useEffect} from "react";import {Pencil,Check,MessageSquare,Trash2,CalendarPlus,Download} from "lucide-react";
+import {useState,useEffect} from "react";import {GripVertical,Pencil,Check,MessageSquare,Trash2,CalendarPlus,Download} from "lucide-react";
 import {EventForm,EventList,MiniMonth,evOn,KIND,pad} from "./Cal";import BirthdayAlert from "./BirthdayAlert";import {Placed,useStickers} from "@/lib/sticker";import {useStore,uid,dstr,CATS,SLOTS,slotHour,Task} from "@/lib/store";import {googleUrl,downloadIcs} from "@/lib/sync";
 const MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],DIA=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 const slotLabel=(s:string)=>SLOTS.find(x=>x[0]===s)?.[1];
 export function TaskCard({t}:{t:Task}){
  const {set}=useStore(),[o,setO]=useState(false),[ed,setEd]=useState(false),up=(p:Partial<Task>)=>set(d=>({...d,tasks:d.tasks.map(x=>x.id===t.id?{...x,...p}:x)}));
  const shift=(n:number)=>{const d=new Date(t.date+"T12:00");d.setDate(d.getDate()+n);up({date:dstr(d)})};
- return <div draggable={!ed&&!o} onDragStart={e=>e.dataTransfer.setData("task",t.id)} className={`rounded-lg border dark:border-zinc-700 p-2 text-sm bg-white dark:bg-zinc-900 ${!ed&&!o?"cursor-grab active:cursor-grabbing":""}`}>
-  <div className="flex items-center gap-2"><button onClick={()=>up({done:!t.done})} className={`h-5 w-5 rounded border grid place-items-center ${t.done?"bg-indigo-600 border-indigo-600 text-white":""}`}>{t.done&&<Check size={12}/>}</button>
+ return <div data-card draggable={!ed&&!o} onDragStart={e=>e.dataTransfer.setData("task",t.id)} className={`rounded-lg border dark:border-zinc-700 p-2 text-sm bg-white dark:bg-zinc-900 ${!ed&&!o?"cursor-grab active:cursor-grabbing select-none":""}`}>
+  <div className="flex items-center gap-2"><span draggable title="Arraste para mover" onDragStart={e=>{e.dataTransfer.setData("task",t.id);const c=(e.currentTarget as HTMLElement).closest("[data-card]");if(c)e.dataTransfer.setDragImage(c,20,20)}} className="cursor-grab text-zinc-400 hover:text-zinc-600 -ml-1"><GripVertical size={14}/></span><button onClick={()=>up({done:!t.done})} className={`h-5 w-5 rounded border grid place-items-center ${t.done?"bg-indigo-600 border-indigo-600 text-white":""}`}>{t.done&&<Check size={12}/>}</button>
    <div className={`flex-1 min-w-0 ${t.done?"line-through opacity-50":""}`}><div className="truncate">{t.title}</div><div className="text-xs opacity-60">{slotLabel(t.slot)} · {t.category}</div></div>
    <button onClick={()=>setEd(!ed)} title="Editar"><Pencil size={14}/></button><button onClick={()=>setO(!o)} title="Comentário"><MessageSquare size={14} className={t.note?"text-indigo-500":""}/></button>
    <button onClick={()=>set(d=>({...d,tasks:d.tasks.filter(x=>x.id!==t.id)}))}><Trash2 size={14}/></button></div>
