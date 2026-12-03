@@ -1,7 +1,7 @@
 "use client";
 import {isLegacy,migrate} from "./migrate";import {supabase} from "./supabase";
 import {createContext,useContext,useEffect,useState,ReactNode} from "react";
-export type Task={id:string;title:string;date:string;slot:string;category:string;done:boolean;note:string};
+export type Task={id:string;title:string;date:string;slot:string;category:string;done:boolean;note:string;time?:string};
 export type Goal={id:string;title:string;progress:number;tags:string[];date?:string};
 export type Item={id:string;text:string;done:boolean};
 export type Bday={id:string;name:string;md:string;gifts?:string};export type Ev={id:string;date:string;end?:string;title:string;kind:string};export type Media={id:string;title:string;status:string;rating:number};export type Page={id:string;title:string;kind:string;bg:string;text:string};export type BoardItem={id:string;type:string;x:number;y:number;w:number;h?:number;z:number;src?:string;text?:string;color?:string;sid?:string;r?:number};export type Appt={id:string;title:string;date:string;time:string;done:boolean};
@@ -13,6 +13,7 @@ export const dstr=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStar
 export const CATS=["Trabalho","Pessoal","Saúde","Estudos","Espiritual","Família"];
 export const SLOTS=[["manha","Manhã"],["tarde","Tarde"],["noite","Noite"],...Array.from({length:18},(_,i)=>[`h${i+6}`,`${String(i+6).padStart(2,"0")}h`])];
 export const slotHour=(s:string)=>s==="manha"?8:s==="tarde"?14:s==="noite"?19:+s.slice(1);
+export const tmin=(t:{slot:string;time?:string})=>t.time?(+t.time.slice(0,2))*60+(+t.time.slice(3,5)):slotHour(t.slot)*60;
 type Ctx={data:Data;ready:boolean;set:(f:(d:Data)=>Data)=>void;dark:boolean;toggleDark:()=>void;exportJson:()=>void;importJson:(f:File)=>void;user:any;sync:string;signIn:(e:string)=>Promise<string|null>;oauth:(p:"google"|"azure")=>void;signOut:()=>void};
 const C=createContext<Ctx>(null as any);
 export const useStore=()=>useContext(C);

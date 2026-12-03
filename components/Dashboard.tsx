@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";import {useState} from "react";import {Plus,X,Target,ArrowUpRight,CalendarRange,CalendarDays,CalendarClock,Clock,HeartPulse,Sparkles,ListChecks,NotebookPen,Trash2} from "lucide-react";
-import {useStore,uid,dstr} from "@/lib/store";import {TaskCard} from "./Planner";import BirthdayAlert from "./BirthdayAlert";
+import {useStore,uid,dstr} from "@/lib/store";import {TaskCard} from "./Planner";import BirthdayAlert from "./BirthdayAlert";import Daily from "./Daily";
 const A=[["/planejamento?v=Anual","Visão Anual","12 meses de uma vez",CalendarRange],["/planejamento?v=Mensal","Visão Mensal","Calendário do mês",CalendarDays],["/planejamento?v=Semanal","Visão Semanal","Cards por dia",CalendarClock],["/planejamento?v=Diária","Visão Diária","Grade 06h–23h",Clock],["/habitos","Hábitos & Saúde","Constância e bem-estar",HeartPulse],["/espiritualidade","Espiritualidade","Leitura, oração e pedidos",Sparkles],["/listas","Listas & Cultura","Filmes, livros e ideias",ListChecks],["/caderno","Caderno Livre","Páginas e fichas",NotebookPen]] as const;
 export default function Dashboard(){
  const {data,set,ready}=useStore(),[adding,setAdding]=useState(false),[g,setG]=useState({title:"",date:"",tag:""}),[t,setT]=useState(""),[tag,setTag]=useState("");
@@ -27,6 +27,7 @@ export default function Dashboard(){
        <label className="text-xs text-zinc-500">Tag<input list="goal-tags" className="inp w-full mt-1" placeholder="Escolha ou crie" value={g.tag} onChange={e=>setG({...g,tag:e.target.value})}/></label><datalist id="goal-tags">{data.focusTags.map(f=><option key={f} value={f}/>)}</datalist></div>
       <div className="flex gap-2 justify-end"><button type="button" className="btn" onClick={()=>setAdding(false)}>Cancelar</button><button className="btn btn-p">Criar objetivo</button></div></form>
      :<button onClick={()=>setAdding(true)} className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-600 p-8 text-sm text-zinc-600 dark:text-zinc-300 hover:bg-white/40 dark:hover:bg-zinc-900/40 flex items-center justify-center gap-2"><Plus size={14}/>Novo objetivo</button>}</div></section>
+  <Daily/>
   <div className="grid lg:grid-cols-[1.7fr_1fr] gap-5"><section className="card space-y-4"><div className="flex justify-between items-center"><h2 className="text-xl">Resumo do dia</h2><Link href="/planejamento?v=Diária" className="text-sm font-medium flex items-center gap-1">Abrir dia<ArrowUpRight size={14}/></Link></div>
     <div className="grid grid-cols-3 gap-3">{stat("Tarefas",`${todays.filter(x=>x.done).length}/${todays.length}`)}{stat("Hábitos",`${hd}/${H.names.length}`)}{stat("Sono",sl?`${sl}h`:"—")}</div>
     {todays.length?<div className="space-y-2">{todays.map(x=><TaskCard key={x.id} t={x}/>)}</div>:<div className="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 p-5 text-center text-sm text-zinc-600 dark:text-zinc-400">Nenhuma tarefa para hoje. Aproveite para planejar!</div>}</section>

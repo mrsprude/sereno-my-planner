@@ -1,6 +1,6 @@
-import {Task,slotHour} from "./store";
-const f=(date:string,h:number)=>`${date.replace(/-/g,"")}T${String(h).padStart(2,"0")}0000`;
-const range=(t:Task)=>{const h=slotHour(t.slot);return [f(t.date,h),f(t.date,Math.min(h+1,23))]};
+import {Task,tmin} from "./store";
+const f=(date:string,m:number)=>`${date.replace(/-/g,"")}T${String(Math.floor(m/60)).padStart(2,"0")}${String(m%60).padStart(2,"0")}00`;
+const range=(t:Task)=>{const s=tmin(t);return [f(t.date,s),f(t.date,Math.min(s+60,1439))]};
 export const googleUrl=(t:Task)=>{const[a,b]=range(t);return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${a}/${b}&details=${encodeURIComponent(`${t.category}${t.note?" - "+t.note:""}`)}`};
 export const downloadIcs=(ts:Task[])=>{
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Planner//PT","CALSCALE:GREGORIAN"];

@@ -2,6 +2,10 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-03",date:"03/12/2026",title:"Palavra do dia, horário exato e notificações",items:[
+  {icon:"📖",title:"Versículo e mensagem do dia",text:"O Índice Central agora traz um versículo e uma mensagem motivacional que mudam a cada dia. Use o ícone ↻ para ver outro."},
+  {icon:"🕙",title:"Horário exato nas tarefas",text:"Ao criar ou editar uma tarefa, você pode escolher qualquer horário, como 10h35, além de Manhã, Tarde e Noite."},
+  {icon:"🔔",title:"Notificações no aparelho",text:"No menu, ative Notificações neste aparelho para ser avisada das tarefas com horário. Funcionam com o planner aberto no navegador ou no app instalado."}]},
  {id:"2026-12-02-baixar",date:"02/12/2026",title:"Baixe o seu moodboard",items:[
   {icon:"⬇️",title:"Baixar o moodboard",text:"No Moodboard, clique em Baixar para salvar o seu mural como uma imagem (PNG) em alta qualidade. Ótimo para usar de papel de parede ou compartilhar."}]},
  {id:"2026-12-02",date:"02/12/2026",title:"Moodboard do Ano",items:[
