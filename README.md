@@ -12,7 +12,7 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 - Login com **link mágico por e-mail** (Gmail, iCloud, Outlook e outros), **Google**.
 - Dados salvos na conta (uma linha por usuário, protegida por Row Level Security) e acessíveis em qualquer aparelho.
 - Na primeira entrada, os dados locais sobem para a conta. Ao sair, o navegador é limpo para não misturar dados entre pessoas.
-- Sem conta, o planner continua funcionando 100% no `localStorage`.
+- Com o Supabase configurado, o acesso exige conta: apresentação por abas → "Vamos começar" (cadastro) → guia de uso (como usar, instalar o app e sincronizar a agenda). Sem as variáveis de ambiente, o planner roda 100% local no `localStorage`.
 - **App instalável (PWA)** em computador, Android e iPhone, com funcionamento offline básico.
 - **Lembretes por e-mail** (consultas, prazos, aniversários) via Vercel Cron + Resend, opcionais por usuário.
 - Exportar e Importar JSON (backup). O Importar também reconhece o formato de backups de versões anteriores do planner.

@@ -2,6 +2,9 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-03c",date:"03/12/2026",title:"Boas-vindas e guia de uso",items:[
+  {icon:"👋",title:"Apresentação e cadastro",text:"Quem chega ao planner pela primeira vez vê um passeio por todas as abas e, em seguida, cria o acesso em Vamos começar."},
+  {icon:"🧭",title:"Guia de uso",text:"Depois de entrar, um guia mostra como usar o planner, instalar o app e sincronizar a agenda. Você pode rever quando quiser no botão Guia de uso do menu."}]},
  {id:"2026-12-03b",date:"03/12/2026",title:"Horários em 24 horas",items:[
   {icon:"🕐",title:"Escolha qualquer horário",text:"As tarefas agora usam hora e minuto no formato 24 horas, sem Manhã, Tarde e Noite. Vale também para as consultas."},
   {icon:"🌙",title:"Visão Diária de 24 horas",text:"A grade do dia vai das 00h às 23h, para quem trabalha à noite ou de madrugada."},
