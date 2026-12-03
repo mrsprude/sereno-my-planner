@@ -2,6 +2,8 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-03d",date:"03/12/2026",title:"Guia interativo",items:[
+  {icon:"👆",title:"Guia que aponta o caminho",text:"O guia de uso agora destaca, na própria tela, o lugar exato onde você deve clicar em cada passo. Para rever, use o botão Guia de uso no menu."}]},
  {id:"2026-12-03c",date:"03/12/2026",title:"Boas-vindas e guia de uso",items:[
   {icon:"👋",title:"Apresentação e cadastro",text:"Quem chega ao planner pela primeira vez vê um passeio por todas as abas e, em seguida, cria o acesso em Vamos começar."},
   {icon:"🧭",title:"Guia de uso",text:"Depois de entrar, um guia mostra como usar o planner, instalar o app e sincronizar a agenda. Você pode rever quando quiser no botão Guia de uso do menu."}]},

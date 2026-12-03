@@ -5,4 +5,4 @@ export default function InstallApp(){
  useEffect(()=>{setStd(matchMedia("(display-mode: standalone)").matches||(navigator as any).standalone===true);setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
   const h=(e:Event)=>{e.preventDefault();setEv(e)};addEventListener("beforeinstallprompt",h);addEventListener("appinstalled",()=>setEv(null));return()=>removeEventListener("beforeinstallprompt",h)},[]);
  if(std||(!ev&&!ios))return null;
- return <div><button className="btn w-full justify-center" onClick={()=>ev?ev.prompt():setHint(!hint)}><Download size={14}/>Instalar app</button>{hint&&<p className="mt-2 text-xs text-zinc-500">No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>}</div>}
+ return <div data-tour="install"><button className="btn w-full justify-center" onClick={()=>ev?ev.prompt():setHint(!hint)}><Download size={14}/>Instalar app</button>{hint&&<p className="mt-2 text-xs text-zinc-500">No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>}</div>}

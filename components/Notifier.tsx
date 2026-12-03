@@ -18,5 +18,5 @@ export default function Notifier(){
   const p=Notification.permission==="granted"?"granted":await Notification.requestPermission();
   if(p!=="granted"){setMsg("Permissão negada. Libere as notificações nas configurações do navegador.");return}
   setMsg("");setOn(true);save(true,lead);show("Notificações ativadas","Você será avisada das tarefas com horário.","teste")};
- return <div className="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-3 text-xs space-y-2"><label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={on} onChange={toggle}/>🔔 Notificações neste aparelho</label>
+ return <div data-tour="notify" className="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-3 text-xs space-y-2"><label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={on} onChange={toggle}/>🔔 Notificações neste aparelho</label>
   {on&&<label className="flex items-center gap-2">Avisar<select className="inp !py-0.5 dark:bg-zinc-900" value={lead} onChange={e=>{setLead(+e.target.value);save(true,+e.target.value)}}>{[0,5,10,15,30,60].map(n=><option key={n} value={n}>{n?`${n} min antes`:"na hora"}</option>)}</select></label>}{msg&&<p className="text-red-600">{msg}</p>}</div>}

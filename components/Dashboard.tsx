@@ -10,7 +10,7 @@ export default function Dashboard(){
  const stat=(l:string,v:string)=><div className="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4"><div className="text-sm text-zinc-500">{l}</div><div className="font-serif text-3xl font-semibold">{v}</div></div>;
  return <div className="space-y-8 max-w-6xl">
   <div className="flex items-end justify-between gap-4 flex-wrap"><div><div className="eyebrow">Índice Central</div><h1 className="text-3xl md:text-4xl first-letter:uppercase">{ds}</h1></div><Link href="/planejamento" className="btn btn-p"><Plus size={14}/>Nova tarefa</Link></div>
-  <section className="rounded-3xl border border-[#d5e2d0] dark:border-[#3a4d3d] bg-[#e6efe3] dark:bg-[#27342a] p-6 md:p-8 grid lg:grid-cols-[1fr_1.4fr] gap-6">
+  <section data-tour="goals" className="rounded-3xl border border-[#d5e2d0] dark:border-[#3a4d3d] bg-[#e6efe3] dark:bg-[#27342a] p-6 md:p-8 grid lg:grid-cols-[1fr_1.4fr] gap-6">
    <div><div className="eyebrow flex items-center gap-2 !text-[#4a6b50] dark:!text-[#9dbba1]"><Target size={14}/>Foco do ano</div><h2 className="text-3xl md:text-4xl mt-2">Objetivos de {now.getFullYear()}</h2>
     <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-1">Progresso médio de <b>{avg}%</b> em {data.goals.length} objetivos.</p>
     <div className="flex flex-wrap gap-2 mt-4">{data.focusTags.map(x=><span key={x} className="inline-flex items-center gap-1 rounded-full border border-zinc-200 dark:border-zinc-700 bg-[#fffdfa] dark:bg-zinc-900 px-3 py-1 text-sm">{x}<button onClick={()=>set(d=>({...d,focusTags:d.focusTags.filter(y=>y!==x)}))}><X size={12}/></button></span>)}
