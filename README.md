@@ -2,6 +2,9 @@
 
 Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** e **Lucide React**, com visual editorial em tons de creme e terracota (modo claro e escuro). Funciona sem conta, salvando tudo no navegador, e, ao entrar com uma conta, sincroniza os dados na nuvem com **Supabase**. Pronto para deploy na **Vercel**.
 
+![Demonstração do Planner Digital](docs/demo.gif)
+
+🔗 **Demonstração online:** https://sereno-my-planner.vercel.app
 
 ## ✨ Funcionalidades
 
