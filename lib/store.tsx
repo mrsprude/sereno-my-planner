@@ -14,12 +14,14 @@ export const CATS=["Trabalho","Pessoal","Saúde","Estudos","Espiritual","Famíli
 export const SLOTS=[["manha","Manhã"],["tarde","Tarde"],["noite","Noite"],...Array.from({length:18},(_,i)=>[`h${i+6}`,`${String(i+6).padStart(2,"0")}h`])];
 export const slotHour=(s:string)=>s==="manha"?8:s==="tarde"?14:s==="noite"?19:+s.slice(1);
 export const tmin=(t:{slot:string;time?:string})=>t.time?(+t.time.slice(0,2))*60+(+t.time.slice(3,5)):slotHour(t.slot)*60;
+export const slotTime=(s:string)=>{const n=s==="manha"?8:s==="tarde"?14:s==="noite"?19:+s.slice(1),h=isNaN(n)?8:n;return `${String(h).padStart(2,"0")}:00`};
+const norm=(d:Data):Data=>({...d,tasks:(d.tasks||[]).map(t=>t.time?t:{...t,time:slotTime(t.slot)})});
 type Ctx={data:Data;ready:boolean;set:(f:(d:Data)=>Data)=>void;dark:boolean;toggleDark:()=>void;exportJson:()=>void;importJson:(f:File)=>void;user:any;sync:string;signIn:(e:string)=>Promise<string|null>;oauth:(p:"google"|"azure")=>void;signOut:()=>void};
 const C=createContext<Ctx>(null as any);
 export const useStore=()=>useContext(C);
 export function Provider({children}:{children:ReactNode}){
  const [data,setData]=useState<Data>(empty),[ready,setReady]=useState(false),[dark,setDark]=useState(false),[user,setUser]=useState<any>(null),[sync,setSync]=useState("local"),[cloud,setCloud]=useState(false);
- useEffect(()=>{try{const r=localStorage.getItem(KEY);if(r)setData({...empty,...JSON.parse(r)});setDark(localStorage.getItem(TK)==="dark")}catch{}setReady(true)},[]);
+ useEffect(()=>{try{const r=localStorage.getItem(KEY);if(r)setData(norm({...empty,...JSON.parse(r)}));setDark(localStorage.getItem(TK)==="dark")}catch{}setReady(true)},[]);
  useEffect(()=>{if(ready)try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}},[data,ready]);
  useEffect(()=>{document.documentElement.classList.toggle("dark",dark);if(ready)localStorage.setItem(TK,dark?"dark":"light")},[dark,ready]);
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data:{session}})=>setUser(session?.user??null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>subscription.unsubscribe()},[]);
@@ -27,12 +29,12 @@ export function Provider({children}:{children:ReactNode}){
   setSync("sincronizando");
   supabase.from("planner_data").select("data").eq("user_id",user.id).maybeSingle().then(({data:row,error})=>{
    if(error){setSync("erro");return}
-   if(row?.data&&Object.keys(row.data).length){try{localStorage.setItem("planner:local-backup",localStorage.getItem(KEY)||"")}catch{}setData({...empty,...row.data})}
+   if(row?.data&&Object.keys(row.data).length){try{localStorage.setItem("planner:local-backup",localStorage.getItem(KEY)||"")}catch{}setData(norm({...empty,...row.data}))}
    setCloud(true)})},[user?.id,ready]);
  useEffect(()=>{if(!supabase||!user||!cloud)return;setSync("sincronizando");
   const t=setTimeout(async()=>{const {error}=await supabase!.from("planner_data").upsert({user_id:user.id,data,updated_at:new Date().toISOString()});setSync(error?"erro":"sincronizado")},1200);return()=>clearTimeout(t)},[data,cloud,user?.id]);
  const exportJson=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download=`planner-${dstr(new Date())}.json`;a.click()};
- const importJson=(f:File)=>f.text().then(t=>{try{const j=JSON.parse(t);setData({...empty,...(isLegacy(j)?migrate(j):j)})}catch{alert("JSON inválido")}});
+ const importJson=(f:File)=>f.text().then(t=>{try{const j=JSON.parse(t);setData(norm({...empty,...(isLegacy(j)?migrate(j):j)}))}catch{alert("JSON inválido")}});
  const signIn=async(email:string)=>{const {error}=await supabase!.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin}});return error?error.message:null};
  const oauth=(p:"google"|"azure")=>{supabase!.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin,...(p==="azure"?{scopes:"email"}:{})}})};
  const signOut=async()=>{if(sync!=="sincronizado"&&!confirm("Seus dados ainda não foram sincronizados. Sair mesmo assim?"))return;await supabase!.auth.signOut();setData(empty);try{localStorage.removeItem(KEY)}catch{}};

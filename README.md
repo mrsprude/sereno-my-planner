@@ -25,7 +25,7 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 - **Anual:** 12 mini-calendários com feriados nacionais fixos, viagens, marcos e prazos.
 - **Mensal:** foco do mês, grade ampla, prazos/marcos e aniversariantes.
 - **Semanal:** prioridades da semana, colunas de segunda a domingo e Balanço/Revisão de Domingo.
-- **Diária:** grade horária das 06h às 23h.
+- **Diária:** grade horária de 24 horas (00h às 23h).
 - Toda tarefa (título, data, período/horário, categoria) aparece automaticamente nas visões Semanal e Diária, com check e comentário.
 - **Mover tarefas:** arraste o card para outro dia (Visão Semanal) ou outro horário (Visão Diária); em telas de toque, use o lápis e os botões "‹ dia" e "dia ›".
 - **Sincronizar Agenda:** link do Google Agenda ou arquivo `.ics` (Apple Calendar e outros).

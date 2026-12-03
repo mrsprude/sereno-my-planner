@@ -2,6 +2,10 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-03b",date:"03/12/2026",title:"Horários em 24 horas",items:[
+  {icon:"🕐",title:"Escolha qualquer horário",text:"As tarefas agora usam hora e minuto no formato 24 horas, sem Manhã, Tarde e Noite. Vale também para as consultas."},
+  {icon:"🌙",title:"Visão Diária de 24 horas",text:"A grade do dia vai das 00h às 23h, para quem trabalha à noite ou de madrugada."},
+  {icon:"🔁",title:"Tarefas antigas",text:"As tarefas que tinham Manhã, Tarde ou Noite foram convertidas para 08:00, 14:00 e 19:00. Toque no lápis para ajustar o horário."}]},
  {id:"2026-12-03",date:"03/12/2026",title:"Palavra do dia, horário exato e notificações",items:[
   {icon:"📖",title:"Versículo e mensagem do dia",text:"O Índice Central agora traz um versículo e uma mensagem motivacional que mudam a cada dia. Use o ícone ↻ para ver outro."},
   {icon:"🕙",title:"Horário exato nas tarefas",text:"Ao criar ou editar uma tarefa, você pode escolher qualquer horário, como 10h35, além de Manhã, Tarde e Noite."},
