@@ -93,6 +93,13 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 2. Em **Settings → Environment Variables**, cadastre as duas variáveis acima (tipo *Config*, pois têm o prefixo `NEXT_PUBLIC_`).
 3. Faça o deploy. Cada `git push` na `main` publica uma nova versão. Se alterar variáveis depois, faça um novo deploy.
 
+## 🔔 Notificações push (app fechado)
+
+1. Gere as chaves: `npx web-push generate-vapid-keys`.
+2. Na Vercel, cadastre `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (Config), `VAPID_PRIVATE_KEY` (Secret) e `VAPID_SUBJECT` (`mailto:seu@email.com`). Também são necessários `SUPABASE_SECRET_KEY` e `CRON_SECRET`.
+3. No Supabase, rode `supabase/push.sql` e, depois do deploy, `supabase/push-cron.sql` (agendador a cada minuto com pg_cron + pg_net).
+4. No iPhone, o app precisa estar instalado na Tela de Início (iOS 16.4 ou superior).
+
 ## 🗂️ Estrutura
 
 ```

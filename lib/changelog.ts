@@ -2,6 +2,8 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-04",date:"04/12/2026",title:"Notificações com o app fechado",items:[
+  {icon:"🔔",title:"Avisos mesmo com o app fechado",text:"Ative Notificações neste aparelho no menu e você será avisada das tarefas e consultas com horário, no celular ou no computador, sem precisar deixar o planner aberto. No iPhone, o app precisa estar instalado na Tela de Início."}]},
  {id:"2026-12-03e",date:"03/12/2026",title:"Tracker de leitura",items:[
   {icon:"📖",title:"Leitura da Bíblia",text:"Em Espiritualidade, marque os capítulos que você já leu em cada um dos 66 livros e acompanhe a porcentagem de cada livro, de cada Testamento e da Bíblia toda."},
   {icon:"📚",title:"Tracker de livros",text:"Cadastre um livro com o total de páginas e atualize até onde você leu. A porcentagem é calculada sozinha, e o livro vai para Concluídos quando você terminar."}]},
