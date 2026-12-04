@@ -2,6 +2,9 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-03e",date:"03/12/2026",title:"Tracker de leitura",items:[
+  {icon:"📖",title:"Leitura da Bíblia",text:"Em Espiritualidade, marque os capítulos que você já leu em cada um dos 66 livros e acompanhe a porcentagem de cada livro, de cada Testamento e da Bíblia toda."},
+  {icon:"📚",title:"Tracker de livros",text:"Cadastre um livro com o total de páginas e atualize até onde você leu. A porcentagem é calculada sozinha, e o livro vai para Concluídos quando você terminar."}]},
  {id:"2026-12-03d",date:"03/12/2026",title:"Guia interativo",items:[
   {icon:"👆",title:"Guia que aponta o caminho",text:"O guia de uso agora destaca, na própria tela, o lugar exato onde você deve clicar em cada passo. Para rever, use o botão Guia de uso no menu."}]},
  {id:"2026-12-03c",date:"03/12/2026",title:"Boas-vindas e guia de uso",items:[

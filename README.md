@@ -35,7 +35,7 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 
 ### Hábitos, Saúde e Espiritualidade
 - Habit tracker mensal com porcentagem, registro de sono e humor, consultas e Meal Prep semanal.
-- Checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
+- **Tracker de leitura da Bíblia** (66 livros, 1.189 capítulos, com porcentagem por livro e Testamento) e **tracker de livros** por páginas lidas, checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
 
 ### Moodboard do Ano
 - Mural livre por ano: fotos (upload na nuvem, privado por usuário), frases, blocos de cor e stickers, com arrastar e redimensionar (mouse e toque). Requer rodar `supabase/moodboard.sql`.

@@ -1,1 +1,1 @@
-import Spirit from "@/components/Spirit";export default function P(){return <Spirit/>}
+import SpiritTabs from "@/components/SpiritTabs";export default function P(){return <SpiritTabs/>}
