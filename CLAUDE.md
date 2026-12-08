@@ -1,6 +1,6 @@
 # CLAUDE.md — Planner Digital
 
-_Última atualização: 07/12/2026._
+_Última atualização: 07/12/2026 (README e e-mail descontinuado)._
 
 Documentação do projeto e das decisões tomadas, para retomar o trabalho em qualquer conversa nova.
 **Nunca registre aqui chaves secretas** (secret key do Supabase, Private Key VAPID, CRON_SECRET, RESEND_API_KEY, Client Secrets).
@@ -14,14 +14,14 @@ Planner digital interativo em português (Brasil), com visual editorial (creme e
 - **Usuária:** brasileira, trabalha no WSL (Ubuntu) no Windows, baixa o `planner.zip` e extrai com `unzip -o` sobre a pasta `~/planner`.
 
 ## 2. Stack
-Next.js 14.2 (App Router) · React 18 · TypeScript · Tailwind 3 (paleta `zinc`/`indigo` redefinida para tons quentes) · Lucide React · Supabase (Auth + Postgres + Storage) · Resend (e-mail) · web-push · Vercel (hospedagem e cron diário).
+Next.js 14.2 (App Router) · React 18 · TypeScript · Tailwind 3 (paleta `zinc`/`indigo` redefinida para tons quentes) · Lucide React · Supabase (Auth + Postgres + Storage + pg_cron) · web-push · Vercel (hospedagem).
 Fontes: Fraunces (títulos) e Inter (texto), via `next/font/google` (cada fonte em `const` separado no `layout.tsx`).
 
 ## 3. Estrutura
 ```
 app/                     rotas: /, /planejamento, /habitos, /espiritualidade, /aniversarios,
                          /listas, /caderno, /moodboard; manifest.ts; layout.tsx
-app/api/cron/reminders   e-mail diário (Vercel Cron, 11:00 UTC = 8h Brasília)
+app/api/cron/reminders   (DESCONTINUADO, ver seção 9) e-mail diário via Vercel Cron
 app/api/cron/push        push a cada minuto (chamado pelo pg_cron do Supabase)
 components/              Shell, Dashboard, Planner, Cal, TimeInput, Habits, Health, Spirit, SpiritTabs,
                          Reading (BibleTracker/BookTracker), Birthdays, BirthdayAlert, Culture, Notebook,
@@ -65,10 +65,8 @@ Notas: `slot` é legado (Manhã/Tarde/Noite/hNN); `norm()` no store converte par
 | Nome | Tipo | Uso |
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Config | cliente |
-| `SUPABASE_SECRET_KEY` | Secret | rotas de cron (lê todos os dados) |
-| `CRON_SECRET` | Secret | protege `/api/cron/*` (inventado por nós: `openssl rand -hex 24`) |
-| `RESEND_API_KEY` | Secret | e-mails |
-| `REMINDER_FROM` | Config (opcional) | remetente; exige domínio verificado no Resend |
+| `SUPABASE_SECRET_KEY` | Secret | rota de push (lê todos os dados) |
+| `CRON_SECRET` | Secret | protege `/api/cron/push` (inventado por nós: `openssl rand -hex 24`; o mesmo valor vai no `push-cron.sql`) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` | Config | push |
 | `VAPID_PRIVATE_KEY` | Secret | push |
 Variáveis `NEXT_PUBLIC_*` não podem ser Secret na Vercel (usar Config). Mudou variável? Faça novo deploy. Local: `.env.local` (no `.gitignore`).
@@ -78,7 +76,7 @@ Variáveis `NEXT_PUBLIC_*` não podem ser Secret na Vercel (usar Config). Mudou 
 URL Configuration: Site URL = site da Vercel; Redirect URLs = `…vercel.app/**` e `http://localhost:3000/**`. Google configurado (Google Cloud, callback `…supabase.co/auth/v1/callback`).
 
 ## 9. Lembretes e notificações
-- **E-mail (Resend):** opt-in em Account ("Lembretes por e-mail"); 1 e-mail/dia com consultas, prazos/marcos, objetivos, aniversários e tarefas de hoje (fuso fixo America/Sao_Paulo). Sem domínio verificado só envia ao dono da conta Resend. Teste: `curl -H "Authorization: Bearer $CRON_SECRET" "…/api/cron/reminders?dry=1"`.
+- **E-mail (Resend): DESCONTINUADO em 07/12/2026**, substituído pelas notificações push. O código ainda existe e deve ser removido quando conveniente: `app/api/cron/reminders`, `vercel.json`, o toggle "Lembretes por e-mail" em `Account.tsx` e `settings.remind`. Variáveis `RESEND_API_KEY`/`REMINDER_FROM` não são mais necessárias.
 - **Notificação local (`Notifier`):** por aparelho (localStorage), avisa X min antes (0–60) enquanto o app está aberto.
 - **Push (app fechado):** `Notifier` assina via `pushManager` e grava em `push_subscriptions` (com `lead` e `tz`); `/api/cron/push` envia dentro de uma janela de 3 min e deduplica em `push_sent`; remove assinaturas expiradas (404/410). Tags iguais às locais evitam duplicidade. iPhone: só com app instalado (iOS ≥ 16.4); desktop: navegador precisa estar rodando.
 
@@ -96,11 +94,11 @@ Fundo creme `#faf5ef`, cards `#fffdfa`, destaque terracota (`indigo-*` redefinid
 5. Texto em português do Brasil, tom simples e acolhedor, passos numerados.
 
 ## 13. Histórico resumido
-Base (sidebar, visões, tarefas sincronizadas, `.ics`/Google) → módulos (aniversários, hábitos/saúde, espiritualidade, listas, caderno, stickers) → novo design (creme/terracota) + importação do backup antigo → objetivos com tag/data → login Supabase (link mágico, Google) + sync → lembretes por e-mail → PWA, edição e arrastar tarefas → aniversários por mês → Moodboard (upload, girar, PNG) → aviso de novidades → versículos, horário exato, notificações locais → horário 24 h e Diária 24 h → apresentação + cadastro + guia interativo → trackers de Bíblia e livros → **push com app fechado (concluído)**.
+Base (sidebar, visões, tarefas sincronizadas, `.ics`/Google) → módulos (aniversários, hábitos/saúde, espiritualidade, listas, caderno, stickers) → novo design (creme/terracota) + importação do backup antigo → objetivos com tag/data → login Supabase (link mágico, Google) + sync → lembretes por e-mail (depois descontinuados) → PWA, edição e arrastar tarefas → aniversários por mês → Moodboard (upload, girar, PNG) → aviso de novidades → versículos, horário exato, notificações locais → horário 24 h e Diária 24 h → apresentação + cadastro + guia interativo → trackers de Bíblia e livros → **push com app fechado (concluído)**.
 
 ## 14. Status atual e pendências
 **Push (concluído e validado em 07/12/2026):** notificações push funcionando com o app fechado, testadas pela usuária. O agendador roda a cada minuto (`planner-push`); para pausar: `select cron.unschedule('planner-push');`. Diagnóstico, se algo falhar: `curl -H "Authorization: Bearer $CRON_SECRET" https://sereno-my-planner.vercel.app/api/cron/push` (deve retornar `{"ok":true,...}`), `select status_code, content from net._http_response order by created desc limit 5;` e `select status, return_message from cron.job_run_details order by start_time desc limit 5;`.
-**Outras pendências:** domínio próprio + SMTP no Resend (e-mail do link mágico em produção tem limite baixo; lembretes para outros usuários); login por código de 6 dígitos (iPhone/PWA); editar eventos e consultas; tarefas recorrentes; painel de estatísticas (hábitos, sono, humor); login Microsoft/Apple; ligar "Livros" (Espiritualidade) a "Livros Lidos" (Listas); fuso horário por usuário nos e-mails; conferir `git ls-files | grep env` (o `.env.local` não deve estar no repositório).
+**Pendências:** remover o código dos lembretes por e-mail; domínio próprio + SMTP personalizado para o e-mail do link mágico (o padrão do Supabase tem limite baixo); login por código de 6 dígitos (iPhone/PWA); editar eventos e consultas; tarefas recorrentes; painel de estatísticas (hábitos, sono, humor); login Microsoft/Apple; ligar "Livros" (Espiritualidade) a "Livros Lidos" (Listas); gerar a lista de mercado a partir do cardápio; conferir `git ls-files | grep env` (o `.env.local` não deve estar no repositório).
 
 ## 15. Limitações conhecidas
 Sincronização grava o bloco inteiro (última edição vence entre aparelhos); arrastar tarefas não funciona em toque (usar lápis); feriados automáticos só os fixos; versículos em ARC digitados de memória (conferir em `lib/quotes.ts`); código entregue sem execução do build (validar com `npm run build`).
