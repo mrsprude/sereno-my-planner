@@ -34,7 +34,7 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 - Cadastro com nome, data e ideias de presente, com alerta automático no mês e link direto para as ideias.
 
 ### Hábitos, Saúde e Espiritualidade
-- Habit tracker mensal com porcentagem, registro de sono e humor, consultas e Meal Prep semanal.
+- Habit tracker mensal com porcentagem, registro de sono e humor, consultas, Meal Prep semanal (café da manhã, almoço, café da tarde, jantar e ceia) e lista de mercado por categoria.
 - **Tracker de leitura da Bíblia** (66 livros, 1.189 capítulos, com porcentagem por livro e Testamento) e **tracker de livros** por páginas lidas, checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
 
 ### Moodboard do Ano

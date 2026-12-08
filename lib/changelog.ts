@@ -2,6 +2,9 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-07",date:"07/12/2026",title:"Cardápio completo e lista de mercado",items:[
+  {icon:"🍽️",title:"Mais refeições no cardápio",text:"O cardápio semanal agora tem Café da manhã, Almoço, Café da tarde, Jantar e Ceia."},
+  {icon:"🛒",title:"Lista de mercado",text:"Em Hábitos & Saúde, monte a lista de compras por categoria, marque o que já comprou, limpe os itens comprados e copie a lista para enviar a alguém."}]},
  {id:"2026-12-04",date:"04/12/2026",title:"Notificações com o app fechado",items:[
   {icon:"🔔",title:"Avisos mesmo com o app fechado",text:"Ative Notificações neste aparelho no menu e você será avisada das tarefas e consultas com horário, no celular ou no computador, sem precisar deixar o planner aberto. No iPhone, o app precisa estar instalado na Tela de Início."}]},
  {id:"2026-12-03e",date:"03/12/2026",title:"Tracker de leitura",items:[
