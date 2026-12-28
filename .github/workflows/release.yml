@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Garantir as tags anotadas
+        run: git fetch --force --tags
+      - name: Criar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$GITHUB_REF_NAME"
+          PREV=$(git describe --tags --abbrev=0 "$TAG^" 2>/dev/null || true)
+          {
+            git tag -l --format='%(contents)' "$TAG"
+            echo
+            echo "### Alterações"
+            git log ${PREV:+$PREV..}"$TAG" --pretty='- %s'
+          } > notes.md
+          gh release create "$TAG" --title "Sereno $TAG" --notes-file notes.md

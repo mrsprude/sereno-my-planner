@@ -91,7 +91,8 @@ Fundo creme `#faf5ef`, cards `#fffdfa`, destaque terracota (`indigo-*` redefinid
 2. **Toda atualização visível ganha uma entrada no topo de `lib/changelog.ts`** (id novo) e uma linha no README quando for funcionalidade.
 3. Explicar a atualização com: `cd ~ && unzip -o …/planner.zip && cd planner && git add . && git commit && git push`. Avisar quando houver `npm install` ou SQL novo.
 4. Nunca pedir nem repetir segredos; avisar se aparecerem em prints.
-5. Texto em português do Brasil, tom simples e acolhedor, passos numerados.
+5. **Releases:** versões `vMAJOR.MINOR.PATCH` (v1.0.0 = estado de 28/12/2026). A tag `v*` enviada ao GitHub dispara `.github/workflows/release.yml`, que cria a release com a mensagem da tag + commits. Atualizar `version` no `package.json` junto.
+6. Texto em português do Brasil, tom simples e acolhedor, passos numerados.
 
 ## 13. Histórico resumido
 Base (sidebar, visões, tarefas sincronizadas, `.ics`/Google) → módulos (aniversários, hábitos/saúde, espiritualidade, listas, caderno, stickers) → novo design (creme/terracota) + importação do backup antigo → objetivos com tag/data → login Supabase (link mágico, Google) + sync → lembretes por e-mail (depois descontinuados) → PWA, edição e arrastar tarefas → aniversários por mês → Moodboard (upload, girar, PNG) → aviso de novidades → versículos, horário exato, notificações locais → horário 24 h e Diária 24 h → apresentação + cadastro + guia interativo → trackers de Bíblia e livros → **push com app fechado (concluído)**.
