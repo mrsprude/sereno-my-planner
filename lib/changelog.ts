@@ -2,6 +2,10 @@
 // com um "id" diferente dos anteriores. O aviso aparece uma vez para cada pessoa.
 export type Release={id:string;date:string;title:string;items:{icon:string;title:string;text:string}[]};
 export const RELEASES:Release[]=[
+ {id:"2026-12-28",date:"28/12/2026",title:"Estoque da casa, séries e livros",items:[
+  {icon:"📦",title:"Mercado e estoque",text:"Em Hábitos & Saúde, a nova aba Mercado e estoque guarda os produtos da casa por categoria, com quantidade e validade. Você recebe uma notificação 30 dias antes de vencer e quando o estoque chega ao mínimo, com um botão para mandar o item para a lista de mercado."},
+  {icon:"📺",title:"Séries com temporadas",text:"Em Listas & Cultura, cadastre um título como Série e acompanhe em qual temporada você está, com barra de progresso."},
+  {icon:"📚",title:"Livros com páginas e capítulos",text:"Os Livros Lidos de Listas & Cultura agora registram páginas e capítulos lidos, com a porcentagem calculada."}]},
  {id:"2026-12-07",date:"07/12/2026",title:"Cardápio completo e lista de mercado",items:[
   {icon:"🍽️",title:"Mais refeições no cardápio",text:"O cardápio semanal agora tem Café da manhã, Almoço, Café da tarde, Jantar e Ceia."},
   {icon:"🛒",title:"Lista de mercado",text:"Em Hábitos & Saúde, monte a lista de compras por categoria, marque o que já comprou, limpe os itens comprados e copie a lista para enviar a alguém."}]},

@@ -4,7 +4,7 @@ export default function Habits(){
  const {data,set,ready}=useStore(),[ym,setYm]=useState(dstr(new Date()).slice(0,7)),[n,setN]=useState("");if(!ready)return null;
  const [y,m]=ym.split("-").map(Number),dim=new Date(y,m,0).getDate(),H=data.habits,k=(h:string,d:number)=>`${h}|${ym}-${String(d).padStart(2,"0")}`;
  const w=(p:Partial<typeof H>)=>set(d=>({...d,habits:{...d.habits,...p}}));
- return <section className="space-y-3"><h1 className="text-2xl font-bold">Hábitos & Saúde</h1>
+ return <section className="space-y-3">
   <div className="flex gap-2 flex-wrap"><input type="month" className="inp" value={ym} onChange={e=>e.target.value&&setYm(e.target.value)}/>
    <input className="inp" placeholder="Novo hábito (água, treino…)" value={n} onChange={e=>setN(e.target.value)}/><button className="btn btn-p" onClick={()=>{const t=n.trim();if(!t||H.names.includes(t))return;w({names:[...H.names,t]});setN("")}}><Plus size={14}/></button></div>
   <div className="card overflow-x-auto !p-2"><table className="text-xs w-full"><thead><tr><th className="text-left p-1">Hábito</th>{Array.from({length:dim},(_,i)=><th key={i} className="px-0.5 font-normal">{i+1}</th>)}<th className="p-1">%</th></tr></thead>

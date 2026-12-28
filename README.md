@@ -35,14 +35,14 @@ Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** 
 - Cadastro com nome, data e ideias de presente, com alerta automático no mês e link direto para as ideias.
 
 ### Hábitos, Saúde e Espiritualidade
-- Habit tracker mensal com porcentagem, registro de sono e humor, consultas, Meal Prep semanal (café da manhã, almoço, café da tarde, jantar e ceia) e lista de mercado por categoria.
+- Habit tracker mensal com porcentagem, registro de sono e humor, consultas, Meal Prep semanal (café da manhã, almoço, café da tarde, jantar e ceia) e, na aba **Mercado e estoque**, lista de mercado por categoria e **estoque da casa** (alimentos, limpeza, higiene e cosméticos) com validade, estoque mínimo e alertas por notificação (30 dias antes de vencer e estoque baixo, com atalho para a lista de mercado).
 - **Tracker de leitura da Bíblia** (66 livros, 1.189 capítulos, com porcentagem por livro e Testamento) e **tracker de livros** por páginas lidas, checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
 
 ### Moodboard do Ano
 - Mural livre por ano: fotos (upload na nuvem, privado por usuário), frases, blocos de cor e stickers, com arrastar, redimensionar e **girar** (mouse e toque) e **download como imagem PNG**. Requer rodar `supabase/moodboard.sql`.
 
 ### Listas & Cultura e Caderno Livre
-- Filmes e Séries (status e nota), Livros Lidos, Ideias de Presentes e **Brain Dump** (ideia vira tarefa agendada).
+- Filmes e Séries (status, nota e, para séries, temporada atual e total), Livros Lidos (com páginas e capítulos), Ideias de Presentes e **Brain Dump** (ideia vira tarefa agendada).
 - Páginas e fichas de projeto duplicáveis, com fundo Branco, Pautado, Pontilhado ou Quadriculado.
 - **Stickers:** gaveta com 22 stickers em SVG para colar nos dias da Visão Semanal e Mensal e nas páginas do caderno.
 

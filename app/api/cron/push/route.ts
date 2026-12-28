@@ -15,6 +15,7 @@ export async function GET(req:Request){
  if(!url||!sk||!pub||!priv)return Response.json({error:"Faltam variáveis de ambiente"},{status:500});
  webpush.setVapidDetails(process.env.VAPID_SUBJECT||"mailto:contato@example.com",pub,priv);
  const admin=createClient(url,sk,{auth:{persistSession:false}});
+ const once=async(key:string)=>{const {data:ins}=await admin.from("push_sent").upsert({key},{onConflict:"key",ignoreDuplicates:true}).select();return !!ins?.length};
  const {data:subs,error}=await admin.from("push_subscriptions").select("*");
  if(error)return Response.json({error:error.message},{status:500});
  if(!subs?.length)return Response.json({ok:true,subs:0,sent:0});
@@ -31,7 +32,19 @@ export async function GET(req:Request){
    const {data:ins}=await admin.from("push_sent").upsert({key},{onConflict:"key",ignoreDuplicates:true}).select();
    if(!ins?.length)continue;
    try{await webpush.sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({title:it.tm>min?`Em ${it.tm-min} min: ${it.title}`:`Agora: ${it.title}`,body:`${pad(Math.floor(it.tm/60))}:${pad(it.tm%60)} · ${it.body}`,tag,url:"/planejamento?v=Diária"}));sent++}
-   catch(e:any){if(e.statusCode===404||e.statusCode===410){await admin.from("push_subscriptions").delete().eq("endpoint",s.endpoint);removed++;break}}}}
- await admin.from("push_sent").delete().lt("created_at",new Date(Date.now()-2*864e5).toISOString());
+   catch(e:any){if(e.statusCode===404||e.statusCode===410){await admin.from("push_subscriptions").delete().eq("endpoint",s.endpoint);removed++;break}}}
+  if(min>=540&&min<=542){
+   const ek=s.endpoint.slice(-24),notify=async(key:string,title:string,body:string)=>{if(!(await once(`${ek}|${key}`)))return;
+    try{await webpush.sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({title,body,tag:key,url:"/habitos?t=mercado"}));sent++}
+    catch(e:any){if(e.statusCode===404||e.statusCode===410)await admin.from("push_subscriptions").delete().eq("endpoint",s.endpoint)}};
+   for(const p of (d.health?.stock||[]) as any[]){
+    if(p.expiry){const left=Math.round((Date.parse(p.expiry+"T00:00:00Z")-Date.parse(date+"T00:00:00Z"))/864e5);
+     if(left<=30)await notify(`STK|exp|${p.id}|${p.expiry}`,left<0?`Venceu: ${p.name}`:left===0?`Vence hoje: ${p.name}`:`Vence em ${left} dias: ${p.name}`,"Confira o estoque da casa.")}
+    if((p.qty??0)<=(p.min??1))await notify(`STK|low|${p.id}|${p.qty}`,`Estoque baixo: ${p.name}`,`Restam ${p.qty} (aviso em ${p.min}). Adicione à lista de mercado.`)}}
+ }
+ const ago=(d:number)=>new Date(Date.now()-d*864e5).toISOString();
+ await admin.from("push_sent").delete().lt("created_at",ago(2)).not("key","like","%STK|%");
+ await admin.from("push_sent").delete().lt("created_at",ago(7)).like("key","%STK|low|%");
+ await admin.from("push_sent").delete().lt("created_at",ago(400)).like("key","%STK|exp|%");
  return Response.json({ok:true,subs:subs.length,sent,removed});
 }
